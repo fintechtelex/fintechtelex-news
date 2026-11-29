@@ -1,0 +1,73 @@
+<p>This tenth Fintech Spotlight guide shows you how to send OWC safely. Blockchain payments cannot be reversed. Once a transaction is confirmed, nobody can cancel it, so the few seconds you spend checking the address, the amount and the fee are the most important part of every payment. These steps work for OduwaCoin Core ETINOSA v2.0.0.3 on Windows, macOS and Linux.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>OduwaCoin Core ETINOSA v2.0.0.3, from the official <a href="https://github.com/ODUWAX/oduwacoin/releases/tag/v2.0.0.3" target="_blank" rel="noopener">GitHub release page</a></li>
+<li>A fully synced wallet (see our <a href="https://fintechtelex.com/fintech-spotlight-sync-oduwacoin-blockchain-bootstrap/">sync guide</a>) with enough OWC to cover the amount plus a small fee</li>
+<li>Your wallet passphrase, if you encrypted the wallet (see our <a href="https://fintechtelex.com/fintech-spotlight-encrypt-oduwacoin-wallet-passphrase/">encryption guide</a>)</li>
+<li>A recent backup of <code>wallet.dat</code> (see our <a href="https://fintechtelex.com/fintech-spotlight-back-up-restore-oduwacoin-wallet-dat/">backup and restore guide</a>)</li>
+<li>The recipient's OWC address, received through a channel you trust</li>
+</ul>
+
+<h2>Before you start: three things to know</h2>
+<p><strong>Addresses.</strong> Standard OduwaCoin addresses start with the capital letter <strong>A</strong>. Payment links use the <code>oduwacoin:</code> prefix. The recipient can create one in a few seconds by following our <a href="https://fintechtelex.com/fintech-spotlight-receive-owc-addresses-labels/">guide to receiving OWC</a>.</p>
+<p><strong>Fees.</strong> Every transaction pays a small fee to the network. In the ETINOSA source code, the default minimum transaction fee is 0.0001 OWC per kilobyte of transaction data, and a typical single payment is smaller than one kilobyte. The wallet treats any fee above 1 OWC as "absurdly high" and refuses to send it unless that limit is changed.</p>
+<p><strong>Confirmations.</strong> A confirmation is a new block added on top of the one that contains your payment. OduwaCoin targets one block about every two minutes. The wallet shows a payment as "Confirming" until it reaches 10 confirmations, then as "Confirmed".</p>
+
+<h2>Part A: Send OWC from the Send tab</h2>
+
+<h3>Step 1: Open the Send tab</h3>
+<p>Wait until the wallet has finished syncing, then click <strong>Send</strong> on the toolbar. The window is titled <strong>Send Coins</strong> and shows your <strong>Balance</strong> at the bottom.</p>
+
+<h3>Step 2: Paste the address</h3>
+<p>In <strong>Pay To</strong>, click the paste button ("Paste address from clipboard") rather than typing. To reuse an address you have paid before, click the address-book button ("Choose previously used address"). If the address is invalid, the field turns red and the wallet will not send.</p>
+
+<h3>Step 3: Check the address character by character</h3>
+<p>Compare the first six and last six characters of the pasted address with the address the recipient gave you. If you can, confirm it with them by a second channel, such as a phone call. This protects you against clipboard malware that swaps addresses.</p>
+
+<h3>Step 4: Add a label (optional)</h3>
+<p>Type a name in <strong>Label</strong>, such as "Tunde – rent". The label saves this address to your <strong>File &gt; Sending addresses...</strong> list. Like receiving labels, it stays in your wallet and is not sent with the payment.</p>
+
+<h3>Step 5: Enter the amount</h3>
+<p>Type the amount in OWC. <strong>Use available balance</strong> fills in everything you can spend. If you tick <strong>Subtract fee from amount</strong>, the fee comes out of the amount, so the recipient receives slightly less than you typed. Leave it unticked when someone needs an exact amount, such as an invoice.</p>
+
+<h3>Step 6: Review the fee</h3>
+<p>Open the fee settings near the bottom of the window. <strong>Recommended</strong> lets the wallet estimate a fee; if it shows "Smart fee not initialized yet", wait a few blocks or use <strong>Custom</strong>. A custom fee can be set <strong>per kilobyte</strong> or as a <strong>total at least</strong>. The wallet notes that paying only the minimum fee is fine while blocks have spare space.</p>
+
+<h3>Step 7: Confirm the send</h3>
+<p>Click <strong>Send</strong>. A <strong>Confirm send coins</strong> window asks "Are you sure you want to send?" and lists the amount, the address, the fee "added as transaction fee" and the <strong>Total Amount</strong>. The <strong>Yes</strong> button stays disabled for a three-second countdown, giving you time to read. Check everything once more, then click <strong>Yes</strong>. If your wallet is encrypted, enter your passphrase when the <strong>Unlock wallet</strong> window appears.</p>
+
+<h2>Part B: Track your payment</h2>
+
+<h3>Step 8: Watch the confirmations</h3>
+<p>Open the <strong>Transactions</strong> tab. Your payment first shows as unconfirmed, then "Confirming (1 of 10 recommended confirmations)", and finally "Confirmed". Double-click it to see the status, date, fee and <strong>transaction ID</strong>. Send the ID to the recipient as proof of payment.</p>
+
+<h3>Step 9: Advanced: use the console</h3>
+<p>In <strong>Help &gt; Debug window &gt; Console</strong>, check an address first with <code>validateaddress "address"</code>; look for <code>"isvalid": true</code>. Send with <code>sendtoaddress "address" amount</code>, which returns a transaction ID. Track it with <code>gettransaction "txid"</code> and read the <code>confirmations</code> field.</p>
+
+<h2>Safety tips</h2>
+<ul>
+<li>Send a small test amount to a new recipient first, wait for it to arrive, then send the rest.</li>
+<li>Never send OWC to an address for a different coin. Check that it starts with <strong>A</strong>.</li>
+<li>Be wary of anyone who pressures you to pay quickly, or who changes their address by message.</li>
+<li>Lock your wallet again after sending and never share your passphrase or <code>wallet.dat</code>.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<p><strong>"The recipient address is not valid. Please recheck."</strong> The address has a typo or belongs to another network. Copy it again from the original.</p>
+<p><strong>"The total exceeds your balance when the … transaction fee is included."</strong> Lower the amount or tick <strong>Subtract fee from amount</strong>.</p>
+<p><strong>Stuck at 0 confirmations:</strong> check that the wallet is synced and connected to peers. The transaction details show whether it has been broadcast.</p>
+
+<h2>FAQ</h2>
+<p><strong>Can I cancel a payment?</strong><br>Not once it is confirmed. Blockchain payments are final, which is why the checks above matter.</p>
+<p><strong>Can I pay several people at once?</strong><br>Yes. Click <strong>Add Recipient</strong> to add more rows. The confirmation window lists every payment.</p>
+<p><strong>Does the recipient see my label or comment?</strong><br>No. Labels and RPC comments are stored only in your wallet.</p>
+
+<h2>Official links</h2>
+<ul>
+<li><a href="https://github.com/ODUWAX/oduwacoin" target="_blank" rel="noopener">OduwaCoin Core on GitHub</a></li>
+<li><a href="https://github.com/ODUWAX/oduwacoin/releases/tag/v2.0.0.3" target="_blank" rel="noopener">ETINOSA v2.0.0.3 release notes and downloads</a></li>
+</ul>
+
+<p><em>Risk note: Crypto assets are volatile. This guide is educational and not investment advice.</em></p>
+<p><em>Disclosure: Fintech Telex and OduwaCoin share common ownership.</em></p>
