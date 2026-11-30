@@ -1,0 +1,67 @@
+<p>This eleventh Fintech Spotlight guide is the first of two on ETINOSA solo staking. Here you will learn how proof-of-stake (PoS) works on OduwaCoin, what makes coins eligible to stake, and how to read your wallet's staking status. Part 2 will cover unlocking the wallet for staking only and keeping it online. These steps work for OduwaCoin Core ETINOSA v2.0.0.3 on Windows, macOS and Linux.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>OduwaCoin Core ETINOSA v2.0.0.3, from the official <a href="https://github.com/ODUWAX/oduwacoin/releases/tag/v2.0.0.3" target="_blank" rel="noopener">GitHub release page</a></li>
+<li>A fully synced wallet (see our <a href="https://fintechtelex.com/fintech-spotlight-sync-oduwacoin-blockchain-bootstrap/">sync guide</a>) holding some OWC</li>
+<li>An encrypted wallet and a passphrase you have stored safely (see our <a href="https://fintechtelex.com/fintech-spotlight-encrypt-oduwacoin-wallet-passphrase/">encryption guide</a>)</li>
+<li>A recent backup of <code>wallet.dat</code> (see our <a href="https://fintechtelex.com/fintech-spotlight-back-up-restore-oduwacoin-wallet-dat/">backup and restore guide</a>)</li>
+</ul>
+
+<h2>How proof-of-stake works on OduwaCoin</h2>
+<p>OduwaCoin began with proof-of-work mining, but the code stops accepting proof-of-work blocks after block 5,000 on mainnet. Since then, new blocks are created by staking. Instead of competing with computing power, wallets that hold mature coins take turns proposing blocks, with the chance of being chosen depending on how much OWC they stake and how long it has been held. The network targets a new block roughly every two minutes.</p>
+<p>When your wallet creates a block, it records a special "coinstake" transaction. The reward is calculated from the coin age of the coins used plus transaction fees. Fintech Telex does not quote a reward rate: it depends on your balance, how long the coins have been held and how much OWC the rest of the network is staking, so it changes over time.</p>
+
+<h2>Three rules that decide whether you stake</h2>
+<p><strong>1. Coins must be old enough.</strong> On mainnet, coins must sit in your wallet for at least <strong>8 hours</strong> after arriving before they can be used to stake. Coins you have just received or moved start the clock again.</p>
+<p><strong>2. Rewards must mature.</strong> A newly staked reward cannot be spent or restaked straight away. It needs further confirmations first and shows as immature in your balance until then.</p>
+<p><strong>3. The wallet must be online, synced and unlocked for staking.</strong> Staking is on by default (the <code>-staking</code> option defaults to 1), but a locked, offline or syncing wallet cannot sign blocks.</p>
+
+<h2>Step by step: check your staking status</h2>
+<ol>
+<li><strong>Open OduwaCoin Core</strong> and wait until the sync indicator in the bottom bar shows that the wallet is up to date.</li>
+<li><strong>Find the staking icon</strong> in the status bar at the bottom right of the window and hover over it.</li>
+<li><strong>Read the tooltip.</strong> If staking is working, it says <em>"Staking. Your weight is …, Network weight is …, Expected time to earn reward is …"</em>. Otherwise it explains why not (see Troubleshooting below).</li>
+<li><strong>Open the console</strong> for more detail: <strong>Help &gt; Debug window &gt; Console</strong>.</li>
+<li><strong>Type</strong> <code>getstakinginfo</code> and press Enter.</li>
+<li><strong>Check the key fields:</strong>
+<ul>
+<li><code>enabled</code>: whether staking is switched on in the wallet.</li>
+<li><code>staking</code>: whether the wallet is actively trying to stake right now.</li>
+<li><code>weight</code>: the amount of your mature OWC currently eligible to stake.</li>
+<li><code>netstakeweight</code>: an estimate of the total weight staking across the network.</li>
+<li><code>expectedtime</code>: a rough estimate, in seconds, of how long until you might earn a reward. It is an average, not a promise.</li>
+</ul></li>
+<li><strong>Decide what to keep spendable.</strong> If you need some OWC available for payments, you can keep it out of staking with the <code>reservebalance</code> command or the <code>-reservebalance=&lt;amount&gt;</code> start-up option. Everything above the reserve remains eligible to stake.</li>
+</ol>
+
+<h2>Safety tips</h2>
+<ul>
+<li>Never share your passphrase, private keys or <code>wallet.dat</code>. Staking does not require anyone else to hold your coins.</li>
+<li>Back up <code>wallet.dat</code> before you start staking and again after you create new addresses.</li>
+<li>Be wary of anyone promising a fixed staking return. OduwaCoin rewards vary.</li>
+<li>Download the wallet only from the official GitHub release page linked below.</li>
+<li>Keep your computer's operating system updated and use antivirus software if you leave the wallet running for long periods.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<p><strong>"Not staking because wallet is locked"</strong>: an encrypted wallet must be unlocked before it can stake. Part 2 of this series covers unlocking for staking only, which keeps sending blocked.</p>
+<p><strong>"Not staking because you don't have mature coins"</strong>: your coins have not passed the 8-hour minimum age yet, or your recent rewards are still maturing. Wait and check again.</p>
+<p><strong>"Not staking because wallet is syncing"</strong>: let the wallet catch up with the network first.</p>
+<p><strong>"Not staking because wallet is offline"</strong>: the wallet has no peer connections. Check your internet connection and firewall.</p>
+<p><strong>Weight is 0 although you hold OWC</strong>: check whether a reserve balance is set, and whether the coins arrived less than 8 hours ago.</p>
+
+<h2>FAQ</h2>
+<p><strong>Do I need special hardware to stake?</strong><br>No. Staking uses your OWC balance and coin age, not mining hardware. An ordinary computer that stays online is enough.</p>
+<p><strong>Does staking lock my coins?</strong><br>No. Coins used to stake stay in your wallet. Only a new reward needs time to mature before you can spend it.</p>
+<p><strong>Why is my expected time so long?</strong><br>It is an estimate based on your weight compared with the network's. A smaller balance means rewards arrive less often, on average.</p>
+<p><strong>Can I turn staking off?</strong><br>Yes. Start the wallet with <code>-staking=0</code>, or keep the wallet locked.</p>
+
+<h2>Official links</h2>
+<ul>
+<li><a href="https://github.com/ODUWAX/oduwacoin" target="_blank" rel="noopener">OduwaCoin Core on GitHub</a></li>
+<li><a href="https://github.com/ODUWAX/oduwacoin/releases/tag/v2.0.0.3" target="_blank" rel="noopener">ETINOSA v2.0.0.3 release notes and downloads</a></li>
+</ul>
+
+<p><em>Risk note: Crypto assets are volatile. This guide is educational and not investment advice.</em></p>
+<p><em>Disclosure: Fintech Telex and OduwaCoin share common ownership.</em></p>
