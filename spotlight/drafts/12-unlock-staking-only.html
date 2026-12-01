@@ -1,0 +1,76 @@
+<p>This twelfth Fintech Spotlight guide is the second of two on ETINOSA solo staking. In <a href="https://fintechtelex.com/fintech-spotlight-etinosa-solo-staking-how-pos-works/">Part 1</a> you learned how proof-of-stake works on OduwaCoin and how to read your staking status. Here you will unlock an encrypted wallet for staking only, so it can create blocks while sending stays blocked, and keep it online so it keeps staking. These steps work for OduwaCoin Core ETINOSA v2.0.0.3 on Windows, macOS and Linux.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>OduwaCoin Core ETINOSA v2.0.0.3, from the official <a href="https://github.com/ODUWAX/oduwacoin/releases/tag/v2.0.0.3" target="_blank" rel="noopener">GitHub release page</a></li>
+<li>A fully synced wallet (see our <a href="https://fintechtelex.com/fintech-spotlight-sync-oduwacoin-blockchain-bootstrap/">sync guide</a>) holding OWC that arrived more than 8 hours ago</li>
+<li>An encrypted wallet and its passphrase (see our <a href="https://fintechtelex.com/fintech-spotlight-encrypt-oduwacoin-wallet-passphrase/">encryption guide</a>)</li>
+<li>A recent backup of <code>wallet.dat</code> (see our <a href="https://fintechtelex.com/fintech-spotlight-back-up-restore-oduwacoin-wallet-dat/">backup and restore guide</a>)</li>
+<li>A computer and internet connection you can leave running</li>
+</ul>
+
+<h2>Why "staking only" matters</h2>
+<p>An encrypted wallet that is locked cannot stake. If you hover over the staking icon, it says "Not staking because wallet is locked". To stake, the wallet needs your keys in memory. A full unlock would also let anyone with access to your computer send your coins. The staking-only mode solves this: the wallet can sign new blocks, but any attempt to send OWC or export keys is refused. In the code, sending while unlocked for staking returns "Error: Wallet unlocked for staking only, unable to create transaction."</p>
+
+<h2>Steps: unlock for staking in the desktop wallet</h2>
+<ol>
+<li>Open OduwaCoin Core and wait until it is fully synced.</li>
+<li>Open the <strong>Settings</strong> menu and choose <strong>Unlock Wallet...</strong>.</li>
+<li>Type your passphrase in the <strong>Enter passphrase</strong> box.</li>
+<li>Tick the box labelled <strong>* Tick for staking only</strong>. Check that it is ticked before you continue.</li>
+<li>Click <strong>OK</strong>. If the passphrase is wrong, you will see "Wallet unlock failed".</li>
+<li>Wait a few minutes, then hover over the staking icon in the status bar. Once your coins are mature, it should show that you are staking, with your weight and expected time.</li>
+<li>When you want to stop, open <strong>Settings</strong> and choose <strong>Lock Wallet</strong>.</li>
+</ol>
+<p>When you later send OWC, the wallet will ask for your passphrase again, because a staking-only unlock does not allow spending.</p>
+
+<h2>Steps: unlock for staking from the console</h2>
+<p>You can do the same thing from <strong>Help &gt; Debug window &gt; Console</strong>, or with <code>oduwacoin-cli</code> on a server. The command is:</p>
+<p><code>walletpassphrase "your passphrase" 86400 true</code></p>
+<ol>
+<li>The first value is your passphrase, in quotes.</li>
+<li>The second is the timeout in seconds. The wallet locks itself again when it runs out. 86400 is one day.</li>
+<li>The third, <code>true</code>, means staking only. If you leave it out, it defaults to <code>false</code> and the wallet is fully unlocked, so always include it.</li>
+<li>Run <code>getstakinginfo</code>. Check that <code>enabled</code> and <code>staking</code> are both <code>true</code>, and look at <code>weight</code> and <code>expectedtime</code>.</li>
+<li>To lock again early, run <code>walletlock</code>.</li>
+</ol>
+<p>Running <code>walletpassphrase</code> again while the wallet is unlocked sets a new timeout that replaces the old one.</p>
+
+<h2>Keeping your wallet online</h2>
+<ul>
+<li><strong>Stay connected.</strong> A wallet with no peers shows "Not staking because wallet is offline". Keep your internet on and allow OduwaCoin Core through your firewall.</li>
+<li><strong>Stop sleep mode.</strong> A computer that sleeps stops staking. Change your power settings so it stays awake while plugged in.</li>
+<li><strong>Re-unlock after restarts.</strong> Closing the wallet or restarting the computer locks it again. Repeat the unlock steps each time.</li>
+<li><strong>Leave staking switched on.</strong> The <code>-staking</code> option defaults to on. If you set <code>-staking=0</code>, staking stays off even when unlocked.</li>
+<li><strong>Keep spending money aside.</strong> The <code>-reservebalance=&lt;amount&gt;</code> option keeps that amount out of staking so it is always available to spend. The default is 0.</li>
+</ul>
+
+<h2>Safety tips</h2>
+<ul>
+<li>Always tick the staking-only box or include <code>true</code>. A full unlock on an online computer is a risk.</li>
+<li>Commands typed into the console can stay in its history. Close the debug window when you finish and keep your computer protected with its own password.</li>
+<li>Only stake on a computer you trust, with up-to-date antivirus and system updates.</li>
+<li>Never share your passphrase or <code>wallet.dat</code> with anyone, including people claiming to offer staking help.</li>
+<li>Keep your backup up to date after receiving new addresses.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<p><strong>Still "Not staking because wallet is locked"</strong>: the unlock may have timed out, or the wallet restarted. Unlock again.</p>
+<p><strong>"Not staking because you don't have mature coins"</strong>: coins need 8 hours in the wallet, and new rewards must mature. Wait and check again.</p>
+<p><strong>"Error: Wallet is unlocked for staking only"</strong>: this is expected when you try to send or export keys. Lock the wallet, then unlock fully only for that task.</p>
+<p><strong>Weight is lower than your balance</strong>: some coins may be too new, or a reserve balance is set.</p>
+
+<h2>FAQ</h2>
+<p><strong>Can someone steal my coins while I stake?</strong><br>Staking-only mode blocks sending through the wallet, which lowers the risk. It does not protect against malware that steals your passphrase, so keep your computer secure.</p>
+<p><strong>How long should my timeout be?</strong><br>Any length you choose. The wallet locks when it expires, and staking stops until you unlock again.</p>
+<p><strong>Do I need to keep the wallet open all day?</strong><br>Yes, to stake continuously. A closed or sleeping wallet does not stake.</p>
+<p><strong>Will Fintech Telex tell me how much I will earn?</strong><br>No. Rewards depend on your balance, coin age and the network's total stake, and they change over time.</p>
+
+<h2>Official links</h2>
+<ul>
+<li><a href="https://github.com/ODUWAX/oduwacoin" target="_blank" rel="noopener">OduwaCoin Core on GitHub</a></li>
+<li><a href="https://github.com/ODUWAX/oduwacoin/releases/tag/v2.0.0.3" target="_blank" rel="noopener">ETINOSA v2.0.0.3 release notes and downloads</a></li>
+</ul>
+
+<p><em>Risk note: Crypto assets are volatile. This guide is educational and not investment advice.</em></p>
+<p><em>Disclosure: Fintech Telex and OduwaCoin share common ownership.</em></p>

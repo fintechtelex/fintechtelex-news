@@ -1,0 +1,10 @@
+{
+ "slug": "fintech-spotlight-etinosa-solo-staking-unlock-staking-only",
+ "title": "Fintech Spotlight: How to Unlock Your Wallet for Staking Only, ETINOSA Solo Staking Part 2",
+ "excerpt": "Step-by-step: unlock an encrypted OduwaCoin Core ETINOSA wallet for staking only from the Settings menu or console, confirm it with getstakinginfo, and keep it online so it keeps staking.",
+ "category": 405,
+ "focus_keywords": "OduwaCoin staking only, ETINOSA solo staking, walletpassphrase staking, OWC staking wallet, unlock wallet for staking",
+ "seo_title": "ETINOSA Solo Staking Part 2: Unlock for Staking Only",
+ "meta_description": "How to unlock OduwaCoin Core for staking only: tick the staking box or run walletpassphrase with true, check getstakinginfo and keep the wallet online.",
+ "tags": ["Fintech Spotlight","OduwaCoin","OWC","DIY Crypto Guide","Blockchain Tutorial","OduwaCoin Core","ETINOSA","Staking","Proof of Stake","Solo Staking","Wallet Security","Self-Custody"]
+}
