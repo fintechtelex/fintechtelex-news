@@ -49,41 +49,47 @@ html=f"""
 # ---------------------------------------------------------------- 2 FINANCE
 dict(
 slot="Finance", label="FINANCE", cats=[15, 198],
-slug="dangote-refinery-shares-jump-30-ngx-debut-n2-05trn-interim-dividend",
-title="Dangote Refinery Shares Jump 30% on NGX Debut as ₦2.05trn Dividend Announced",
-excerpt="Dangote Petroleum Refinery shares traded around ₦682 in early deals on their first day on the Nigerian Exchange, about 30% above the ₦525 IPO price, as Aliko Dangote announced a ₦2.05 trillion interim dividend.",
+slug="dangote-refinery-shares-close-629-ngx-debut-slip-day-two-dividend",
+title="Dangote Refinery Shares Close Up 20% on NGX Debut, Then Slip on Day Two",
+excerpt="Dangote Petroleum Refinery shares closed their first NGX session at ₦629, about 20% above the ₦525 IPO price, after touching ₦682.50, then fell about 6% on Wednesday as normal price limits returned.",
 kw="Dangote refinery shares, NGX listing, DANGREF, Dangote dividend, Nigerian stock market",
-seo_title="Dangote Refinery Shares Jump 30% on NGX Debut",
-desc="Dangote refinery shares traded near ₦682 on their NGX debut, about 30% above the ₦525 IPO price, as Aliko Dangote announced a ₦2.05trn interim dividend.",
+seo_title="Dangote Refinery Shares Up 20% on Debut, Then Slip",
+desc="Dangote refinery shares closed day one at ₦629, about 20% above the ₦525 IPO price, then slipped 6% on day two. A ₦2.05trn interim dividend is due Jan 29.",
 tags=["Dangote Refinery","NGX","DANGREF","Aliko Dangote","IPO","Interim Dividend","Nigerian Exchange","Stock Market","Nairobi Securities Exchange","Nigeria Economy","Nigeria","Investing"],
 html=f"""
 <p><strong>LAGOS</strong> — Shares in Dangote Petroleum Refinery and Petrochemicals FZE rose sharply on their first day of trading on the Nigerian Exchange (NGX) on Tuesday, after Africa's largest initial public offering, as founder Aliko Dangote promised a large interim payout to shareholders.</p>
 
-<p>Two stockbrokers told Reuters the shares were trading at around ₦682 in early deals, a gain of about 30% on the ₦525 IPO price, <a href="https://www.cnbcafrica.com/2026/dangote-refinery-shares-rise-30-on-nigerian-exchange-after-listing-stockbrokers-say" {A}>CNBC Africa reported</a>. Closing prices had not been confirmed at the time of writing.</p>
+<p>Two stockbrokers told Reuters the shares traded at around ₦682 in early deals on Tuesday, about 30% above the ₦525 IPO price, <a href="https://www.cnbcafrica.com/2026/dangote-refinery-shares-rise-30-on-nigerian-exchange-after-listing-stockbrokers-say" {A}>CNBC Africa reported</a>. They gave back part of that gain later in the day. The stock opened at ₦650, reached ₦682.50 and closed at ₦629, up 19.81% on the offer price, <a href="https://nairametrics.com/2026/12/02/dangote-refinery-shares-fall-6-2-in-mid-day-trading/" {A}>Nairametrics reported</a>.</p>
+
+<h2>Profit-taking on day two</h2>
+
+<p>On Wednesday, 2 December, the shares opened at ₦640 and fell 6.20% to ₦590 by about 11:39 a.m., Nairametrics said, with 15.07 million shares worth ₦9.12 billion traded across 11,466 deals. An earlier order-book reading showed about 6.6 times more shares offered for sale than bids. At ₦590, the shares were still 12.38% above the IPO price.</p>
+
+<p>Based on 125.46 billion shares in issue, the fall cut the company's market value from about ₦78.91 trillion to ₦74.02 trillion. Nairametrics noted that this is a change in the value of shareholders' holdings, not cash leaving the company.</p>
 
 <h2>A ₦2.05 trillion interim dividend</h2>
 
-<p>Speaking at the listing ceremony before the market opened, Mr Dangote said the refinery would pay a ₦2.05 trillion ($1.51 billion) interim dividend, <a href="https://www.cnbcafrica.com/2026/nigerias-aliko-dangote-says-his-oil-refinery-will-pay-2-05-trillion-naira-interim-dividend" {A}>according to Reuters</a>. He added that the refinery would pay double what all of the country's banks pay in dividends. The company has not yet published a record date or payment date in the material reviewed by Fintech Telex.</p>
+<p>Speaking at the listing ceremony before the market opened, Mr Dangote said the refinery would pay a ₦2.05 trillion ($1.51 billion) interim dividend, <a href="https://www.cnbcafrica.com/2026/nigerias-aliko-dangote-says-his-oil-refinery-will-pay-2-05-trillion-naira-interim-dividend" {A}>according to Reuters</a>. He added that the refinery would pay double what all of the country's banks pay in dividends. Nairametrics reported that the interim dividend works out at about ₦16 per share and is due to be paid on 29 January 2027.</p>
 
 <h2>No price limits on day one</h2>
 
-<p>The debut came under new trading rules. In a circular dated 30 November, NGX Regulation suspended the usual ±10% daily price limit and related trading halts for companies on their first day after an IPO, <a href="https://nairametrics.com/2026/12/01/ngx-scraps-first-day-ipo-price-limits-dangote-refinery-shares-could-soar-unrestricted/" {A}>Nairametrics reported</a>. The opening price is set by a pre-opening auction using the IPO price as reference, after which "market forces" set prices. Normal limits return from the second trading day.</p>
+<p>The debut came under new trading rules. In a circular dated 30 November, NGX Regulation suspended the usual ±10% daily price limit and related trading halts for companies on their first day after an IPO, <a href="https://nairametrics.com/2026/12/01/ngx-scraps-first-day-ipo-price-limits-dangote-refinery-shares-could-soar-unrestricted/" {A}>Nairametrics reported</a>. The opening price is set by a pre-opening auction using the IPO price as reference, after which "market forces" set prices. Normal limits returned from the second trading day.</p>
 
 <p>The NGX said the change was meant "to facilitate efficient price discovery and enable the market to determine the prevailing price of the newly listed securities."</p>
 
 <h2>The scale of the listing</h2>
 
-<p>The refinery raised ₦2.798 trillion ($2.05 billion) after increasing the offer by 30% through an overallotment option. A total of 3.09 million investors applied for between 10 and 100 shares, Reuters reported, with the minimum subscription of 10 shares costing about $4. By comparison, MTN Nigeria's 2021 retail offer had a minimum investment of about $8. The 700,000-barrel-per-day refinery started commercial operations in early 2024, Reuters said. The IPO brings the company's capital-market fundraising this year to about $5.3 billion, including a $2.5 billion private placement in July and a $750 million 10-year international bond in September.</p>
+<p>The refinery raised ₦2.798 trillion ($2.05 billion) after increasing the offer by 30% through an overallotment option. A total of 3.09 million investors applied for between 10 and 100 shares, Reuters reported, with the minimum subscription of 10 shares costing about $4. The 700,000-barrel-per-day refinery started commercial operations in early 2024, Reuters said.</p>
 
-<p>About 125.46 billion shares were admitted to trading under the ticker DANGREF, implying a valuation of about ₦65.87 trillion at the ₦525 offer price, <a href="https://www.okaynews.com/dangote-refinery-shares-begin-trading-on-nigerian-exchange/" {A}>Okay News reported</a>, citing ThisDay. Before the IPO, the whole NGX was worth about ₦160 trillion, with Dangote Cement, Dangote Sugar and Nascon already making up just over 15% of it.</p>
+<p>About 125.46 billion shares were admitted to trading under the ticker DANGREF, <a href="https://www.okaynews.com/dangote-refinery-shares-begin-trading-on-nigerian-exchange/" {A}>Okay News reported</a>, citing ThisDay. Before the IPO, the whole NGX was worth about ₦160 trillion, with Dangote Cement, Dangote Sugar and Nascon already making up just over 15% of it.</p>
 
 <p>The listing also reached East Africa. Kenyan investors bought 157.7 million global depository receipts worth KES 8.4 billion ($65 million), expected to start trading on the Nairobi Securities Exchange on 1 December, <a href="https://techcabal.com/2026/12/01/%F0%9F%91%A8%F0%9F%8F%BF%F0%9F%9A%80techcabal-daily-nigerias-wireless-tax/" {A}>TechCabal reported</a>.</p>
 
 <h2>What it means for African investors</h2>
 
-<p>For the millions of first-time retail shareholders, a strong opening is welcome, but first-day prices without limits can swing in both directions. The return of the 10% band from Wednesday may slow sharp moves. With one company now accounting for a large share of the NGX, index trackers and pension funds will also have to adjust their portfolios, which could affect other large stocks.</p>
+<p>For the millions of first-time retail shareholders, the first two days show how quickly a listing can swing in both directions. The return of the 10% band from Wednesday limits how far the price can move in a single session. With one company now accounting for a large share of the NGX, index trackers and pension funds will also have to adjust their portfolios, which could affect other large stocks.</p>
 
-<p>Investors should watch for the official closing price, the dividend timetable and the refinery's first results as a listed company.</p>
+<p>Investors should watch whether selling pressure eases, the record date for the dividend and the refinery's first results as a listed company.</p>
 
 {NIA}
 """),
@@ -181,41 +187,45 @@ html=f"""
 # ---------------------------------------------------------------- 5 SECURITY
 dict(
 slot="Security", label="SECURITY NEWS", cats=[17],
-slug="mahama-task-force-ghana-bank-cyberattacks-preliminary-report-7-days",
-title="Mahama Orders Task Force on Ghana Bank Cyberattacks, Report Due in 7 Days",
-excerpt="Ghana's President John Mahama has set up an inter-agency task force chaired by the Cyber Security Authority to investigate cyberattacks on banks and payment platforms, with a preliminary report due within seven days.",
+slug="ghana-bank-cyberattacks-perpetrators-identified-task-force-parliament",
+title="Ghana Says It Knows Who Hit Its Banks as Payment Channels Stay Partly Offline",
+excerpt="Ghana's communications minister told Parliament the government knows who attacked its banks, as a CSA-led task force begins a seven-day probe and parts of the payment system remain offline.",
 kw="Ghana cyberattack, Cyber Security Authority, bank cyber attack Ghana, Mahama task force, mobile money outage",
-seo_title="Mahama Orders Probe Into Ghana Bank Cyberattacks",
-desc="Ghana's president ordered a task force led by the Cyber Security Authority to probe attacks on banks and payment platforms, with a first report due in 7 days.",
-tags=["Ghana","Cyberattack","Cyber Security Authority","Bank of Ghana","GhIPSS","Mobile Money","John Mahama","Critical Information Infrastructure","Banking Security","Fintech","Cybersecurity","West Africa"],
+seo_title="Ghana Says It Knows Who Is Behind Bank Cyberattacks",
+desc="Ghana's minister told Parliament the state knows who attacked its banks, as a CSA-led task force starts a 7-day probe and some payment channels stay offline.",
+tags=["Ghana","Cyberattack","Cyber Security Authority","Bank of Ghana","GhIPSS","Mobile Money","Samuel Nartey George","Operation Unified Shield","Banking Security","Fintech","Cybersecurity","West Africa"],
 html=f"""
-<p><strong>ACCRA</strong> — Ghana's President John Dramani Mahama has ordered an inter-agency task force to investigate the cyberattacks that have disrupted banking apps and digital payment services across the country, as officials insist the situation is now under control.</p>
+<p><strong>ACCRA</strong> — Ghana's government says it knows who is behind the cyberattacks that have disrupted banking apps and digital payments across the country, as a new task force begins its investigation and lawmakers demand answers.</p>
 
-<p>Minister for Government Communications Felix Kwakye Ofosu announced the directive in a statement on Monday, 30 November, <a href="https://www.gbcghanaonline.com/general-news/mahama-orders-multi-agency-probe-into-cyber-attacks-on-ghanas-financial-sector/2026/" {A}>GBC reported</a>. The Minister for Communications, Digital Technology and Innovations will oversee the panel, and the Cyber Security Authority (CSA) will chair it.</p>
+<p>Communications Minister Samuel Nartey George told Parliament on Tuesday, 1 December, that the Cyber Security Authority (CSA) and allied institutions "knows what has happened, knows who is behind it, how it happened, when it happened and where it happened," <a href="https://sikamantimes.com/sam-george-says-government-has-identified-perpetrators-of-bank-cyberattacks/" {A}>The Sikaman Times reported</a>. He did not name anyone, no arrests have been announced, and no group has claimed responsibility. He offered to brief lawmakers in private, saying some details were too sensitive to make public.</p>
 
-<h2>Who is on the task force</h2>
+<p>Mr George also announced "Operation Unified Shield", a multi-agency effort to protect banking infrastructure, and said GhIPSS had taken steps to protect instant payment settlements. A 24-hour hotline, 0800 419 419, is open for the public to report incidents, <a href="https://www.myjoyonline.com/cyberattacks-keep-ghanas-over-gh%C2%A29bn-a-month-payment-channels-partly-offline/" {A}>MyJoyOnline reported</a>.</p>
 
-<p>The panel brings together the Bank of Ghana, Ghana Interbank Payment and Settlement Systems (GhIPSS), MTN Mobile Money, Telecel Cash and AT Money. It also includes the Financial Intelligence Centre, the National Communications Authority, the Bureau of National Intelligence, the National Signals Bureau, the Police CID, the Ghana Association of Banks and the Digital Chamber of Ghana.</p>
+<h2>The task force</h2>
 
-<p>Its mandate is to establish the nature, scope and root causes of the incidents; identify attack methods, threat sources and perpetrators where possible; and examine governance, compliance and internal control weaknesses. It must also recommend enforcement, policy and legislative steps. President Mahama set a seven-day deadline from the panel's constitution for a preliminary report, followed by a full report.</p>
+<p>President John Dramani Mahama ordered the inter-agency task force on Monday, 30 November, in a statement from Minister for Government Communications Felix Kwakye Ofosu, <a href="https://www.gbcghanaonline.com/general-news/mahama-orders-multi-agency-probe-into-cyber-attacks-on-ghanas-financial-sector/2026/" {A}>GBC reported</a>. The Minister for Communications, Digital Technology and Innovations will oversee the panel, and the Cyber Security Authority (CSA) will chair it.</p>
 
-<h2>"We have the situation under control"</h2>
+<p>The panel brings together the Bank of Ghana, Ghana Interbank Payment and Settlement Systems (GhIPSS), MTN Mobile Money, Telecel Cash and AT Money. It also includes intelligence, police and telecoms regulators, the Ghana Association of Banks and the Digital Chamber of Ghana.</p>
 
-<p>CSA Director of Communications Benjamin Avornyotse told Joy FM on Monday that the authority had asked banks to suspend their online platforms so security teams could work on their systems, <a href="https://www.myjoyonline.com/we-have-the-situation-under-control-csa-assures-public-over-financial-sector-cyberattacks/" {A}>MyJoyOnline reported</a>. He said the CSA had designated banks as critical information infrastructure and directed them to carry out cybersecurity audits and penetration testing.</p>
+<p>Its mandate is to establish the scope and root causes of the incidents and examine compliance and internal control weaknesses. A preliminary report is due within seven days, followed by a full report.</p>
 
-<p>"With cybersecurity attacks, you can continue to work around the clock, but the threat actors are also moving at the same kind of speed...I can assure you and our listeners that we have the situation under control," he said.</p>
+<h2>Parliament steps in</h2>
 
-<p>He said the preliminary findings would help establish the scale and origins of the attacks and whether affected institutions had complied with existing cybersecurity directives. On Tuesday, <a href="https://www.bloomberg.com/news/articles/2026-12-01/ghana-says-cyber-attack-on-banking-industry-largely-contained" {A}>Bloomberg reported</a> that Ghana said the attack on the banking industry was largely contained.</p>
+<p>Speaker Alban Bagbin has directed the Bank of Ghana governor and relevant ministers to give MPs a closed-door briefing on the attacks, <a href="https://www.myjoyonline.com/banking-cyberattacks-bagbin-summons-bog-governor-ministers-to-face-parliament/" {A}>MyJoyOnline reported</a>. Opposition MP Kojo Oppong Nkrumah called for an immediate audit of the cybersecurity of all industry players, compensation for any customer who suffered an unauthorised debit, and a parliamentary inquiry. "Covering things up does not serve our people. Ghanaians deserve answers to some of the basic questions," he said.</p>
+
+<p>Earlier, CSA Director of Communications Benjamin Avornyotse told Joy FM that the authority had asked banks to suspend their online platforms so security teams could work on their systems, <a href="https://www.myjoyonline.com/we-have-the-situation-under-control-csa-assures-public-over-financial-sector-cyberattacks/" {A}>MyJoyOnline reported</a>.</p>
+
+<p>On Tuesday, <a href="https://www.bloomberg.com/news/articles/2026-12-01/ghana-says-cyber-attack-on-banking-industry-largely-contained" {A}>Bloomberg reported</a> that Ghana said the attack on the banking industry was largely contained.</p>
 
 <h2>Customers still feel the effects</h2>
 
-<p>Disruption has not fully cleared. Customers reported continued failures in mobile transactions three days after the problems began, <a href="https://www.myjoyonline.com/banking-cyberattack-customers-report-continued-mobile-transaction-failures-three-days-on/" {A}>MyJoyOnline reported</a>. GBC said banks named among those whose customers faced problems included Access Bank, GCB Bank, First Atlantic Bank and Fidelity Bank.</p>
+<p>Significant parts of the payment system were still offline on Wednesday, nearly a week after the disruption began. Banking apps, internet banking, instant bank-to-bank transfers and account-to-wallet transfers may be unavailable, the central bank has told customers. Those affected channels normally handle about GH¢91 billion ($7.7 billion) of payments a month, according to MyJoyOnline's analysis of central bank data; that is the value of normal payments, not money stolen. Customers of GCB Bank, Fidelity Bank, Stanbic Bank, Access Bank and First Atlantic Bank reported problems, local media said. Mobile money wallets kept working, under lower limits.</p>
 
-<p>The Bank of Ghana's temporary cuts to daily mobile money and bank transaction limits, introduced on 29 November, remain in place. The central bank has said deposits are safe and "the financial system remains sound." Authorities have not disclosed financial losses, if any, or who is behind the attacks.</p>
+<p>The Bank of Ghana's temporary cuts to daily transaction limits, introduced on 29 November, remain in place. The central bank says deposits are safe. No financial losses have been disclosed.</p>
 
 <h2>What it means for African fintech</h2>
 
-<p>Ghana is one of Africa's most advanced mobile money markets, and this incident shows how an attack on a few institutions can spread across a connected payments system. Including mobile money operators and the Digital Chamber on the task force is a sign that regulators see fintech and banks as one security problem.</p>
+<p>Ghana is one of Africa's most advanced mobile money markets, and this incident shows how an attack on a few institutions can spread across a connected payments system.</p>
 
 <p>Other regulators, including Nigeria's central bank, will be watching the findings closely. The test will be whether the report names specific failures and whether its recommendations come with funding and deadlines.</p>
 """),
