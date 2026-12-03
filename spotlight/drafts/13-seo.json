@@ -1,0 +1,10 @@
+{
+ "slug": "fintech-spotlight-etinosa-solo-staking-check-status-track-rewards",
+ "title": "Fintech Spotlight: How to Check Your Staking Status and Track Rewards, ETINOSA Solo Staking Part 3",
+ "excerpt": "Step-by-step: read the OduwaCoin Core staking icon, find stake rewards in the Overview and Transactions tabs, understand the 21-confirmation maturity, and check getstakinginfo and getwalletinfo in the console.",
+ "category": 405,
+ "focus_keywords": "OduwaCoin staking status, ETINOSA solo staking, track OWC staking rewards, getstakinginfo, OduwaCoin Core staking icon",
+ "seo_title": "ETINOSA Solo Staking Part 3: Check Status, Track Rewards",
+ "meta_description": "How to check OduwaCoin staking status and track OWC rewards: read the staking icon, filter Mined transactions, wait 21 confirmations, use getstakinginfo.",
+ "tags": ["Fintech Spotlight","OduwaCoin","OWC","DIY Crypto Guide","Blockchain Tutorial","OduwaCoin Core","ETINOSA","Staking","Proof of Stake","Solo Staking","Staking Rewards","getstakinginfo"]
+}
