@@ -1,0 +1,65 @@
+<p>This fifteenth Fintech Spotlight guide shows you how to use the Debug window built into OduwaCoin Core. It is where you can check your connections, see how much of the blockchain you have, watch network traffic and run commands that report on your node and wallet. Earlier guides used two of these commands to <a href="https://fintechtelex.com/fintech-spotlight-etinosa-solo-staking-check-status-track-rewards/">check staking status</a>. Here you will learn the window itself and the most useful read-only commands. These steps work for OduwaCoin Core ETINOSA v2.0.0.3 on Windows, macOS and Linux, and every menu name, field and command below comes from the OduwaCoin Core source code.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>OduwaCoin Core ETINOSA v2.0.0.3, from the official <a href="https://github.com/ODUWAX/oduwacoin/releases/tag/v2.0.0.3" target="_blank" rel="noopener">GitHub release page</a> (see our <a href="https://fintechtelex.com/fintech-spotlight-download-oduwacoin-core-verify-sha256/">download and verify guide</a>)</li>
+<li>A wallet that has started syncing (see our <a href="https://fintechtelex.com/fintech-spotlight-sync-oduwacoin-blockchain-bootstrap/">sync guide</a>)</li>
+<li>An encrypted wallet with a recent backup of <code>wallet.dat</code> (see our <a href="https://fintechtelex.com/fintech-spotlight-encrypt-oduwacoin-wallet-passphrase/">encryption guide</a> and <a href="https://fintechtelex.com/fintech-spotlight-back-up-restore-oduwacoin-wallet-dat/">backup guide</a>)</li>
+<li>About 10 minutes</li>
+</ul>
+
+<h2>Steps: open the Debug window</h2>
+<ol>
+<li>Open OduwaCoin Core and wait for the main window to load.</li>
+<li>Click the <strong>Help</strong> menu and choose <strong>Debug window</strong>. Its status tip reads "Open debugging and diagnostic console". The same item is in the system tray menu.</li>
+<li>For a shortcut, press <strong>Ctrl+Shift+D</strong> to open the Debug window, or <strong>Ctrl+Shift+C</strong> to open it straight on the Console tab.</li>
+</ol>
+
+<h2>Steps: read the tabs</h2>
+<ol start="4">
+<li><strong>Information</strong>: shows the client version, user agent, BerkeleyDB version, data directory, startup time, network name, number of connections, current number of blocks, last block time and the memory pool (current number of transactions and memory usage). The <strong>Open</strong> button next to "Debug log file" opens <code>debug.log</code>, which is useful when asking for support.</li>
+<li><strong>Network Traffic</strong>: shows a live graph with totals received and sent. Use <strong>Clear</strong> to reset it.</li>
+<li><strong>Peers</strong>: lists the nodes you are connected to. Click one to see details such as direction, version, user agent, services, starting block, synced headers, synced blocks and ban score. Banned peers appear in a separate list.</li>
+</ol>
+<p>The window also has a Wallet Repair tab. Leave it alone unless you have a fresh backup and clear instructions for your problem.</p>
+
+<h2>Steps: run commands in the Console</h2>
+<ol start="7">
+<li>Click the <strong>Console</strong> tab. The welcome text reads "Welcome to the OduwaCoin RPC console", says you can use the up and down arrows to navigate history and Ctrl-L to clear the screen, and tells you to type <code>help</code> for an overview of available commands.</li>
+<li>Type <code>help</code> and press Enter to list every command by category. Type <code>help getinfo</code> (or any command name) to read what it does.</li>
+<li>Type <code>getinfo</code>. It returns a summary including <code>version</code>, <code>protocolversion</code>, <code>walletversion</code>, <code>balance</code>, <code>blocks</code>, <code>connections</code>, <code>difficulty</code> (shown separately for proof-of-work and proof-of-stake), <code>keypoolsize</code>, <code>unlocked_until</code>, <code>paytxfee</code>, <code>relayfee</code> and <code>errors</code>.</li>
+<li>Type <code>getnetworkinfo</code>. It reports <code>subversion</code>, <code>connections</code>, plus <code>connections_in</code> and <code>connections_out</code>, the <code>networks</code> your node can reach, <code>localaddresses</code> and <code>warnings</code>.</li>
+<li>Type <code>getstakinginfo</code>. Check that <code>enabled</code> and <code>staking</code> are both <code>true</code>, and read <code>weight</code>, <code>netstakeweight</code> and <code>expectedtime</code>, which is given in seconds.</li>
+<li>Try other read-only commands: <code>getblockcount</code>, <code>getconnectioncount</code>, <code>getpeerinfo</code>, <code>getblockchaininfo</code>, <code>getwalletinfo</code>, <code>getbalance</code> and <code>uptime</code>.</li>
+<li>Use the font buttons to make text larger or smaller, and the clear button (or Ctrl-L) to wipe the screen.</li>
+</ol>
+<p>If you run the background node, <code>oduwacoind</code>, the same commands work from a terminal with <code>oduwacoin-cli</code>, for example <code>oduwacoin-cli getblockcount</code>.</p>
+
+<h2>Safety tips</h2>
+<ul>
+<li><strong>Never run <code>dumpprivkey</code> or <code>dumpwallet</code> because someone asks you to.</strong> These commands reveal private keys. Anyone who gets them can take your OWC. Scammers posing as support often ask victims to paste commands into the console.</li>
+<li>Do not paste commands you do not understand. Run <code>help</code> with the command name first.</li>
+<li>Be careful with <code>walletpassphrase</code>. The console keeps a command history, so close the window after use and never share screenshots that show your passphrase.</li>
+<li>When sharing <code>getinfo</code> output for support, remove your balance if you prefer to keep it private.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<p><strong>"connections" is 0</strong>: check your internet connection and firewall, then wait a few minutes. Open the Peers tab to see whether any peers appear.</p>
+<p><strong>"blocks" is not increasing</strong>: compare the Information tab's last block time with the current time, then follow our sync guide.</p>
+<p><strong>getstakinginfo shows "staking": false</strong>: see the reasons and fixes in our <a href="https://fintechtelex.com/fintech-spotlight-etinosa-solo-staking-check-status-track-rewards/">staking status guide</a>.</p>
+<p><strong>A command returns an error</strong>: check the spelling, then run <code>help</code> followed by the command name to confirm the correct parameters.</p>
+
+<h2>FAQ</h2>
+<p><strong>Can reading commands like getinfo harm my wallet?</strong><br>No. getinfo, getnetworkinfo and getstakinginfo only report information.</p>
+<p><strong>Why does getinfo show two difficulty numbers?</strong><br>OduwaCoin reports difficulty separately for proof-of-work and proof-of-stake.</p>
+<p><strong>Where are the logs?</strong><br>In <code>debug.log</code> inside your data directory. Use the Open button on the Information tab.</p>
+<p><strong>Will a support agent ever need my private key?</strong><br>No. Treat any such request as a scam.</p>
+
+<h2>Official links</h2>
+<ul>
+<li><a href="https://github.com/ODUWAX/oduwacoin" target="_blank" rel="noopener">OduwaCoin Core on GitHub</a></li>
+<li><a href="https://github.com/ODUWAX/oduwacoin/releases/tag/v2.0.0.3" target="_blank" rel="noopener">ETINOSA v2.0.0.3 release notes and downloads</a></li>
+</ul>
+
+<p><em>Risk note: Crypto assets are volatile. This guide is educational and not investment advice.</em></p>
+<p><em>Disclosure: Fintech Telex and OduwaCoin share common ownership.</em></p>
