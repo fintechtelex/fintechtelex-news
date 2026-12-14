@@ -1,0 +1,82 @@
+<p>This fourteenth Fintech Spotlight guide shows you how to look up OduwaCoin (OWC) transactions, blocks and addresses on the two public block explorers. Earlier guides showed how to <a href="https://fintechtelex.com/fintech-spotlight-send-owc-safely-fees-confirmations/">send OWC safely</a> and <a href="https://fintechtelex.com/fintech-spotlight-receive-owc-addresses-labels/">receive OWC</a>. An explorer lets you check those payments in any browser, without opening your wallet. Every page, field and search box named below was checked on the live explorers on December 14, 2026.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>A web browser on any phone or computer</li>
+<li>Something to look up: a transaction ID (txid), an OWC address, a block hash or a block height</li>
+<li>Optional: OduwaCoin Core ETINOSA v2.0.0.3, to copy transaction IDs from your own wallet (see our <a href="https://fintechtelex.com/fintech-spotlight-download-oduwacoin-core-verify-sha256/">download and verify guide</a>)</li>
+<li>About 5 minutes</li>
+</ul>
+
+<h2>The two explorers</h2>
+<p><strong><a href="https://oduwaexplorer.com/" target="_blank" rel="noopener">oduwaexplorer.com</a></strong> runs Iquidus Explorer v1.7.4. Its home page shows block height, circulating supply, network difficulty, active connections and a Latest Transactions table that refreshes every 60 seconds. The menu also has Movement, Network, Top 100 and API pages, plus links for staking pool data.</p>
+<p><strong><a href="https://ex1.oduwacoin.io/" target="_blank" rel="noopener">ex1.oduwacoin.io</a></strong> runs Blockbook. Its home page is a Status page showing whether it is synchronized, the last block and the time of the last update, alongside a Blocks list.</p>
+<p>Both read the same OduwaCoin blockchain. If one is slow or down, use the other.</p>
+
+<h2>Steps: get a transaction ID from your wallet</h2>
+<ol>
+<li>In OduwaCoin Core, open the <strong>Transactions</strong> tab.</li>
+<li>Right-click the payment and choose <strong>Copy transaction ID</strong>.</li>
+<li>Or choose <strong>Show transaction details</strong>. The window lists the <strong>Transaction ID</strong>, which you can copy.</li>
+</ol>
+
+<h2>Steps: look up a transaction</h2>
+<ol start="4">
+<li>Open either explorer and paste the txid into the search box. On oduwaexplorer.com, the box reads "Search transaction, wallet address, block hash or block height". On ex1.oduwacoin.io, it reads "Search for block, transaction, address or xpub".</li>
+<li>Press Enter. On oduwaexplorer.com, the transaction page shows Confirmations, Block Height, Timestamp, Total Input, Total Output, Network Fee, the Block Hash, and the Inputs and Outputs with each address and amount. A <strong>View Raw Transaction</strong> link shows the raw data.</li>
+<li>On ex1.oduwacoin.io, the page shows Mined Time, In Block, In Block Height, Total Input, Total Output and Fees, then the addresses on each side and the number of confirmations.</li>
+<li>Check that the output address matches the address you expected and that the amount is right.</li>
+</ol>
+
+<h2>Steps: check an address</h2>
+<ol start="8">
+<li>Paste an OWC address into the search box, or open <code>https://oduwaexplorer.com/address/</code> or <code>https://ex1.oduwacoin.io/address/</code> followed by the address.</li>
+<li>On oduwaexplorer.com, you will see Total Sent, Total Received and Balance in OWC, a QR code and the address's latest transactions.</li>
+<li>On ex1.oduwacoin.io, you will see Total Received, Total Sent, Final Balance and No. Transactions. Filters show all transactions or only those where the address is on the input or output side.</li>
+</ol>
+
+<h2>Steps: look up a block</h2>
+<ol start="11">
+<li>On ex1.oduwacoin.io, click <strong>Blocks</strong> for the latest blocks with height, hash, timestamp, number of transactions and size. Click a height to open the block.</li>
+<li>A block page shows the hash, Previous Block and Next Block links, Transactions, Height, Confirmations, Timestamp, Size, Version, Merkle Root, Bits and Difficulty, then every transaction in the block.</li>
+<li>On oduwaexplorer.com, click a block number in the Latest Transactions table, or search by block hash.</li>
+</ol>
+
+<h2>Reading what you see</h2>
+<ul>
+<li><strong>Confirmations</strong>: the number of blocks added since the transaction was included. More confirmations mean a payment is harder to reverse. Our <a href="https://fintechtelex.com/fintech-spotlight-send-owc-safely-fees-confirmations/">send guide</a> explains how many to wait for.</li>
+<li><strong>Staking rewards</strong>: a stake shows the staker's address on both sides, with the output slightly larger than the input. oduwaexplorer.com labels its inputs "PoS". Block pages on ex1.oduwacoin.io also show a "Newly Generated Coins" entry.</li>
+<li><strong>Two difficulty figures</strong>: OduwaCoin reports difficulty separately for proof-of-work and proof-of-stake, and both explorers show this.</li>
+</ul>
+
+<h2>Safety tips</h2>
+<ul>
+<li>Explorers are read-only. You never need your passphrase, private key or <code>wallet.dat</code> to use them. Any site that asks for these is a scam.</li>
+<li>Type the explorer addresses yourself or bookmark them, and check the spelling before you search.</li>
+<li>Every address you look up is public. Anyone with your address can see its balance and history, so share it only when you need to.</li>
+<li>oduwaexplorer.com shows an optional "Claim it now" link on address pages. You do not need it to look anything up, and you should never enter a private key on any website.</li>
+<li>ex1.oduwacoin.io has a Send Transaction page for broadcasting signed raw transactions. Most users do not need it. Send OWC from your wallet instead.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<p><strong>"Not Found" or no result</strong>: check that you copied the whole txid or address with no spaces, then try the other explorer.</p>
+<p><strong>The two explorers show different confirmation counts</strong>: each updates on its own schedule. Compare the block height on each and wait a minute. Use the higher, up-to-date figure.</p>
+<p><strong>Your wallet shows a payment that the explorers do not</strong>: your wallet may still be syncing, or the transaction may not have been broadcast. See our <a href="https://fintechtelex.com/fintech-spotlight-sync-oduwacoin-blockchain-bootstrap/">sync guide</a> and check connections in the <a href="https://fintechtelex.com/fintech-spotlight-oduwacoin-core-debug-console-rpc-commands/">Debug window</a>.</p>
+<p><strong>An explorer will not load</strong>: use the other one. ex1.oduwacoin.io's Status page shows whether it is synchronized and when its last block arrived.</p>
+
+<h2>FAQ</h2>
+<p><strong>Do I need an account to use the explorers?</strong><br>No. Both are free and public.</p>
+<p><strong>Can an explorer move or freeze my OWC?</strong><br>No. Explorers only display blockchain data. Only someone holding your private keys can move your coins.</p>
+<p><strong>Can developers read explorer data automatically?</strong><br>Yes. oduwaexplorer.com's API page lists calls such as <code>getblockcount</code>, <code>getblock</code> and <code>getrawtransaction</code>, plus extended calls such as <code>getbalance</code> and <code>getmoneysupply</code>.</p>
+
+<h2>Official links</h2>
+<ul>
+<li><a href="https://oduwaexplorer.com/" target="_blank" rel="noopener">Oduwa Explorer (oduwaexplorer.com)</a></li>
+<li><a href="https://ex1.oduwacoin.io/" target="_blank" rel="noopener">Oduwacoin Explorer (ex1.oduwacoin.io)</a></li>
+<li><a href="https://oduwaexplorer.com/info" target="_blank" rel="noopener">Oduwa Explorer API documentation</a></li>
+<li><a href="https://oduwacoin.io/" target="_blank" rel="noopener">OduwaCoin official website</a></li>
+<li><a href="https://github.com/ODUWAX/oduwacoin" target="_blank" rel="noopener">OduwaCoin Core on GitHub</a></li>
+</ul>
+
+<p><em>Risk note: Crypto assets are volatile. This guide is educational and not investment advice.</em></p>
+<p><em>Disclosure: Fintech Telex and OduwaCoin share common ownership.</em></p>
