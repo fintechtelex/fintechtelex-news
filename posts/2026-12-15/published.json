@@ -28,5 +28,157 @@
   "id": 5787,
   "media": 5786,
   "link": "https://fintechtelex.com/samuel-cornelius-co-convenor-nigeria-delegation-g20-investment-week/"
+ },
+ {
+  "slot": "Diaspora",
+  "id": 5789,
+  "media": 5788,
+  "slug": "us-court-orders-reprocessing-immigrant-visas-nigeria-75-countries",
+  "link": "https://fintechtelex.com/us-court-orders-reprocessing-immigrant-visas-nigeria-75-countries/",
+  "author": 4,
+  "cats": [
+   8,
+   12
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "slot": "Finance",
+  "id": 5791,
+  "media": 5790,
+  "slug": "nigeria-inflation-eases-13-92-percent-november-2026-core-rises",
+  "link": "https://fintechtelex.com/nigeria-inflation-eases-13-92-percent-november-2026-core-rises/",
+  "author": 4,
+  "cats": [
+   15,
+   198
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "slot": "Crypto",
+  "id": 5793,
+  "media": 5792,
+  "slug": "bitcoin-falls-below-44000-etf-outflows-nigeria-virtual-asset-office",
+  "link": "https://fintechtelex.com/bitcoin-falls-below-44000-etf-outflows-nigeria-virtual-asset-office/",
+  "author": 4,
+  "cats": [
+   14,
+   643
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "slot": "Business",
+  "id": 5795,
+  "media": 5794,
+  "slug": "sp-global-completes-majority-stake-agusto-co-african-credit-ratings",
+  "link": "https://fintechtelex.com/sp-global-completes-majority-stake-agusto-co-african-credit-ratings/",
+  "author": 4,
+  "cats": [
+   220,
+   198
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "slot": "Security",
+  "id": 5797,
+  "media": 5796,
+  "slug": "kazu-ransomware-suspect-arrested-morocco-managemyhealth",
+  "link": "https://fintechtelex.com/kazu-ransomware-suspect-arrested-morocco-managemyhealth/",
+  "author": 4,
+  "cats": [
+   17
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "slot": "AI",
+  "id": 5799,
+  "media": 5798,
+  "slug": "cassava-aisca-africa-aipreneur-prize-300000-ai-startups",
+  "link": "https://fintechtelex.com/cassava-aisca-africa-aipreneur-prize-300000-ai-startups/",
+  "author": 4,
+  "cats": [
+   2,
+   642
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "slot": "Sports",
+  "id": 5801,
+  "media": 5800,
+  "slug": "nigeria-sweeps-pfl-africa-titles-kigali-300000",
+  "link": "https://fintechtelex.com/nigeria-sweeps-pfl-africa-titles-kigali-300000/",
+  "author": 4,
+  "cats": [
+   7
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "slot": "Tech",
+  "id": 5803,
+  "media": 5802,
+  "slug": "ncc-enforcement-regulations-2026-n5m-fine-telecom-vandalism",
+  "link": "https://fintechtelex.com/ncc-enforcement-regulations-2026-n5m-fine-telecom-vandalism/",
+  "author": 4,
+  "cats": [
+   35,
+   16,
+   642
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "slot": "Nigeria News",
+  "id": 5805,
+  "media": 5804,
+  "slug": "13000-mahamid-arab-nomads-expelled-niger-seek-refuge-yobe",
+  "link": "https://fintechtelex.com/13000-mahamid-arab-nomads-expelled-niger-seek-refuge-yobe/",
+  "author": 4,
+  "cats": [
+   163
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "slot": "Nigeria Politics",
+  "id": 5807,
+  "media": 5806,
+  "slug": "inec-final-voter-register-100-6-million-2027-elections-audit",
+  "link": "https://fintechtelex.com/inec-final-voter-register-100-6-million-2027-elections-audit/",
+  "author": 4,
+  "cats": [
+   147,
+   163
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "slot": "Entertainment",
+  "id": 5809,
+  "media": 5808,
+  "slug": "uche-montana-okosisi-5-7-million-youtube-views-48-hours",
+  "link": "https://fintechtelex.com/uche-montana-okosisi-5-7-million-youtube-views-48-hours/",
+  "author": 4,
+  "cats": [
+   6
+  ],
+  "date": "2026-12-15"
+ },
+ {
+  "slot": "Spotlight",
+  "id": 5811,
+  "media": 5810,
+  "slug": "fintech-spotlight-run-oduwacoin-node-ubuntu-vps",
+  "link": "https://fintechtelex.com/fintech-spotlight-run-oduwacoin-node-ubuntu-vps/",
+  "author": 4,
+  "cats": [
+   405
+  ],
+  "date": "2026-12-15"
  }
 ]

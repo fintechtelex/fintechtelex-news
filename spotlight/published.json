@@ -88,5 +88,11 @@
   "title": "Fintech Spotlight: How to Use the OduwaCoin Core Debug Console and Common RPC Commands",
   "url": "https://fintechtelex.com/fintech-spotlight-oduwacoin-core-debug-console-rpc-commands/",
   "date": "2026-12-05"
+ },
+ {
+  "topic": 16,
+  "title": "Fintech Spotlight: How to Run an Always-On OduwaCoin Node on an Ubuntu VPS",
+  "url": "https://fintechtelex.com/fintech-spotlight-run-oduwacoin-node-ubuntu-vps/",
+  "date": "2026-12-15"
  }
 ]
