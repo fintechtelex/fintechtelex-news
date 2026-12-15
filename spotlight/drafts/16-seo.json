@@ -1,0 +1,10 @@
+{
+ "slug": "fintech-spotlight-run-oduwacoin-node-ubuntu-vps",
+ "title": "Fintech Spotlight: How to Run an Always-On OduwaCoin Node on an Ubuntu VPS",
+ "excerpt": "Step-by-step: install the official OduwaCoin v2.0.0.3 daemon on an Ubuntu VPS, run it as a systemd service with no wallet on the server, open peer port 26681 and keep RPC closed.",
+ "category": 405,
+ "focus_keywords": "OduwaCoin node, OduwaCoin VPS, oduwacoind systemd, Ubuntu crypto node, OWC full node",
+ "seo_title": "How to Run an Always-On OduwaCoin Node on an Ubuntu VPS",
+ "meta_description": "How to run an always-on OduwaCoin node on an Ubuntu VPS: verify the v2.0.0.3 daemon, set up systemd, open port 26681, keep RPC closed and check sync.",
+ "tags": ["Fintech Spotlight","OduwaCoin","OWC","DIY Crypto Guide","Blockchain Tutorial","OduwaCoin Node","Ubuntu VPS","oduwacoind","systemd","Full Node","ETINOSA"]
+}
