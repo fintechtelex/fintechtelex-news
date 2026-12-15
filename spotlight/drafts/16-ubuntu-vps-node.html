@@ -1,0 +1,100 @@
+<p>This sixteenth Fintech Spotlight guide shows how to run an always-on OduwaCoin node on a rented Ubuntu server (a VPS). The node runs in the background, restarts by itself after a crash or reboot, and helps relay blocks and transactions for the network. It uses the official ETINOSA v2.0.0.3 command-line release and keeps no wallet on the server. Allow about 30 minutes, plus sync time.</p>
+
+<div style="border:1px solid #d4af37;border-radius:8px;padding:16px 20px;margin:20px 0;background:#fffbea">
+<h2>What you need</h2>
+<ul>
+<li>A 64-bit (x86_64) Ubuntu VPS, version 20.04 or newer, with SSH access and a user that can run <code>sudo</code></li>
+<li>At least 5 GB of free disk space (more if you plan to use the 1.62 GB blockchain bootstrap)</li>
+<li>The file <code>OduwaCoin-2.0.0.3-ubuntu-daemon.tar.gz</code> from the <a href="https://github.com/ODUWAX/oduwacoin/releases/tag/v2.0.0.3" target="_blank" rel="noopener">official v2.0.0.3 release page</a></li>
+<li>Basic comfort with a terminal. New to Linux? Read our guide to <a href="https://fintechtelex.com/fintech-spotlight-install-oduwacoin-core-linux-ubuntu/">installing OduwaCoin Core on Linux</a> first.</li>
+</ul>
+</div>
+
+<h2>Step 1: Download and verify the daemon</h2>
+<p>Log in to your server over SSH, then download the server archive and the checksum list:</p>
+<pre><code>mkdir -p ~/owc &amp;&amp; cd ~/owc
+wget https://github.com/ODUWAX/oduwacoin/releases/download/v2.0.0.3/OduwaCoin-2.0.0.3-ubuntu-daemon.tar.gz
+wget https://github.com/ODUWAX/oduwacoin/releases/download/v2.0.0.3/SHA256SUMS
+sha256sum --ignore-missing -c SHA256SUMS</code></pre>
+<p>You should see the file name followed by <strong>OK</strong>. When we checked on December 15, 2026, the published value was <code>07c828554885f97a46c4d471cb656722c9dbb60708061d667c0a394e9b734741</code>. Always trust SHA256SUMS on the release page over any article.</p>
+
+<h2>Step 2: Install the programs</h2>
+<p>The archive unpacks into the current folder. Copy the two programs you need into the system path and confirm the version:</p>
+<pre><code>tar -xzf OduwaCoin-2.0.0.3-ubuntu-daemon.tar.gz
+sudo install -m 0755 oduwacoind oduwacoin-cli /usr/local/bin/
+oduwacoind -version</code></pre>
+<p>It should report <code>OduwaCoin Daemon version v2.0.0.3-ETINOSA</code>.</p>
+
+<h2>Step 3: Create a dedicated user and data folder</h2>
+<p>Running the node under its own account, not root, limits the damage if anything goes wrong:</p>
+<pre><code>sudo adduser --system --group --home /var/lib/oduwacoind oduwacoin
+sudo chmod 710 /var/lib/oduwacoind</code></pre>
+<p>The blockchain will live in <code>/var/lib/oduwacoind</code>. No configuration file is needed: in our test the daemon started with its defaults and created a <code>.cookie</code> file in the data folder that <code>oduwacoin-cli</code> uses to log in locally.</p>
+
+<h2>Step 4: Create a systemd service</h2>
+<p>systemd is the Ubuntu service manager that starts programs at boot and restarts them if they stop. The OduwaCoin repository includes a sample unit in <code>contrib/init</code>, inherited from Bitcoin Core. We adapted it for OduwaCoin. Create the file:</p>
+<pre><code>sudo nano /etc/systemd/system/oduwacoind.service</code></pre>
+<p>Paste this in, then save:</p>
+<pre><code>[Unit]
+Description=OduwaCoin node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=oduwacoin
+Group=oduwacoin
+Type=forking
+PIDFile=/var/lib/oduwacoind/oduwacoind.pid
+ExecStart=/usr/local/bin/oduwacoind -daemon -datadir=/var/lib/oduwacoind -pid=/var/lib/oduwacoind/oduwacoind.pid -disablewallet
+ExecStop=/usr/local/bin/oduwacoin-cli -datadir=/var/lib/oduwacoind stop
+Restart=always
+TimeoutStopSec=120s
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<p>The <code>-disablewallet</code> option means the server never holds coins or private keys. Keep your wallet on your own computer.</p>
+
+<h2>Step 5: Start the node and enable it at boot</h2>
+<pre><code>sudo systemctl daemon-reload
+sudo systemctl enable --now oduwacoind
+sudo systemctl status oduwacoind</code></pre>
+<p>The status should say <strong>active (running)</strong>. We tested the exact start and stop commands in this unit with v2.0.0.3 on Ubuntu under a dedicated system user.</p>
+
+<h2>Step 6: Open the peer port, keep RPC closed</h2>
+<p>OduwaCoin uses port 26681 for peer-to-peer connections and 26682 for RPC, according to the daemon's built-in help. Allow SSH first so you do not lock yourself out, then the peer port:</p>
+<pre><code>sudo ufw allow OpenSSH
+sudo ufw allow 26681/tcp
+sudo ufw enable</code></pre>
+<p>Do not open 26682. If your VPS provider has its own firewall panel, allow TCP 26681 there as well.</p>
+
+<h2>Step 7: Check that it is syncing</h2>
+<pre><code>sudo -u oduwacoin oduwacoin-cli -datadir=/var/lib/oduwacoind getinfo
+sudo -u oduwacoin oduwacoin-cli -datadir=/var/lib/oduwacoind getnetworkinfo</code></pre>
+<p><code>getinfo</code> shows the block height and connections. Compare the height with the <a href="https://oduwaexplorer.com/" target="_blank" rel="noopener">OduwaCoin explorer</a>. In <code>getnetworkinfo</code>, a <code>connections_in</code> value above zero, after a while, shows that other nodes can reach yours. To speed up the first sync, follow our <a href="https://fintechtelex.com/fintech-spotlight-sync-oduwacoin-blockchain-bootstrap/">bootstrap guide</a>, using <code>/var/lib/oduwacoind</code> as the data folder and stopping the service first.</p>
+
+<h2>Safety tips</h2>
+<ul>
+<li>Download only from github.com/ODUWAX/oduwacoin and always verify the checksum.</li>
+<li>Never expose RPC port 26682 to the internet, and never put a wallet with funds on a rented server.</li>
+<li>Use SSH keys instead of passwords and keep Ubuntu updated with <code>sudo apt update &amp;&amp; sudo apt upgrade</code>.</li>
+<li>No one from OduwaCoin will ask for your server login, private keys or recovery phrase.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>Service keeps restarting:</strong> read the log with <code>sudo tail -n 50 /var/lib/oduwacoind/debug.log</code> and <code>journalctl -u oduwacoind -n 50</code>.</li>
+<li><strong>"GLIBC" version error:</strong> your Ubuntu is too old. Use 20.04 or newer.</li>
+<li><strong>Zero connections:</strong> check outbound internet access and that TCP 26681 is allowed in both ufw and your provider's firewall.</li>
+<li><strong>"Could not locate RPC credentials":</strong> run <code>oduwacoin-cli</code> as the oduwacoin user with <code>sudo -u oduwacoin</code>, as in Step 7.</li>
+<li><strong>Disk full:</strong> check space with <code>df -h</code> and resize the VPS disk before restarting.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><strong>Does a relay node earn staking rewards?</strong><br>No. Staking needs a wallet holding OWC, and this setup disables the wallet on purpose. It supports the network by relaying blocks and transactions.</p>
+<p><strong>Can I use a Raspberry Pi or an ARM server?</strong><br>Not with this file. The v2.0.0.3 Linux daemon is built for 64-bit x86 (Intel and AMD) machines.</p>
+<p><strong>How do I upgrade later?</strong><br>Stop the service with <code>sudo systemctl stop oduwacoind</code>, verify and install the new programs as in Steps 1 and 2, then start it again. The data folder stays the same.</p>
+<p><strong>How do I stop the node for good?</strong><br>Run <code>sudo systemctl disable --now oduwacoind</code>.</p>
+
+<p><em>Risk note: Crypto assets are volatile. This guide is educational and not investment advice.</em></p>
+<p><em>Disclosure: Fintech Telex and OduwaCoin share common ownership.</em></p>
