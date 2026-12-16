@@ -94,5 +94,11 @@
   "title": "Fintech Spotlight: How to Run an Always-On OduwaCoin Node on an Ubuntu VPS",
   "url": "https://fintechtelex.com/fintech-spotlight-run-oduwacoin-node-ubuntu-vps/",
   "date": "2026-12-15"
+ },
+ {
+  "topic": 17,
+  "title": "Fintech Spotlight: How to Add Peers and Fix \"No Connections\" or Sync Problems in OduwaCoin Core",
+  "url": "https://fintechtelex.com/fintech-spotlight-oduwacoin-add-peers-fix-no-connections-sync/",
+  "date": "2026-12-16"
  }
 ]
