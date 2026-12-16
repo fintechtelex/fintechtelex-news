@@ -1,0 +1,10 @@
+{
+ "slug": "fintech-spotlight-oduwacoin-add-peers-fix-no-connections-sync",
+ "title": "Fintech Spotlight: How to Add Peers and Fix \"No Connections\" or Sync Problems in OduwaCoin Core",
+ "excerpt": "Step-by-step: check your OduwaCoin peers, add the official seed nodes on port 26681, make addnode lines permanent, reset peers.dat safely and reindex as a last resort.",
+ "category": 405,
+ "focus_keywords": "OduwaCoin no connections, OduwaCoin addnode, OduwaCoin sync problem, OWC peers, OduwaCoin seed nodes",
+ "seo_title": "How to Fix OduwaCoin \"No Connections\" and Sync Problems",
+ "meta_description": "How to fix OduwaCoin no connections and sync problems: check peers, add the seed nodes on port 26681, edit OduwaCoin.conf, reset peers.dat and reindex.",
+ "tags": ["Fintech Spotlight","OduwaCoin","OWC","DIY Crypto Guide","Blockchain Tutorial","OduwaCoin Peers","addnode","Sync Problems","Seed Nodes","Troubleshooting","ETINOSA"]
+}

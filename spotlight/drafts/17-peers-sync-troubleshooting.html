@@ -1,0 +1,74 @@
+<p>This seventeenth Fintech Spotlight guide shows what to do when your OduwaCoin wallet says it has no connections, or when it stops syncing partway through. You will learn how to check your peers, add the network's seed nodes by hand, clear out a bad peer list and, as a last resort, rebuild your copy of the blockchain. The steps work in the desktop wallet and on a server. Allow about 15 minutes.</p>
+
+<div style="border:1px solid #d4af37;border-radius:8px;padding:16px 20px;margin:20px 0;background:#fffbea">
+<h2>What you need</h2>
+<ul>
+<li>OduwaCoin Core v2.0.0.3 (the ETINOSA release) on Windows, macOS or Linux, or the <code>oduwacoind</code> daemon on a server</li>
+<li>Access to the debug console (<strong>Help &gt; Debug window &gt; Console</strong>) or to <code>oduwacoin-cli</code>. New to the console? Read our <a href="https://fintechtelex.com/fintech-spotlight-oduwacoin-core-debug-console-rpc-commands/">debug console guide</a> first.</li>
+<li>A recent backup of your <code>wallet.dat</code>, in case you need the rebuild step</li>
+<li>An internet connection that allows outgoing traffic on TCP port 26681</li>
+</ul>
+</div>
+
+<h2>Step 1: Check how many peers you have</h2>
+<p>A peer is another OduwaCoin node your wallet talks to. Without peers, your wallet cannot download new blocks or send transactions. In the debug console, type:</p>
+<pre><code>getconnectioncount</code></pre>
+<p>A result of <code>0</code> means you are cut off. Anything from about 3 upwards is healthy. For more detail, open the <strong>Peers</strong> tab in the debug window, or run <code>getpeerinfo</code>. Each entry shows the peer's address, its software version (for example <code>/OduwaCoin:2.0.0.3/ETINOSA</code>), its <code>startingheight</code> and its <code>pingtime</code>.</p>
+
+<h2>Step 2: Compare your block height with the network</h2>
+<p>Run <code>getblockchaininfo</code> and compare <code>blocks</code> with <code>headers</code>. If <code>headers</code> is far ahead and <code>blocks</code> keeps rising, your wallet is still syncing normally, so be patient. If <code>blocks</code> has not moved for 30 minutes or more, you have a sync problem. You can also compare your block count with the latest block on the <a href="https://fintechtelex.com/fintech-spotlight-oduwacoin-explorers-look-up-transactions-blocks-addresses/">OduwaCoin explorers</a>.</p>
+
+<h2>Step 3: Add the seed nodes by hand</h2>
+<p>OduwaCoin's main network listens on port 26681. The official source code lists these seed nodes:</p>
+<pre><code>134.209.13.43
+142.93.143.35
+68.183.115.49
+167.172.121.86
+157.230.29.96
+157.230.150.227</code></pre>
+<p>To try one connection straight away, type:</p>
+<pre><code>addnode "134.209.13.43:26681" "onetry"</code></pre>
+<p>To keep a node on your list so the wallet reconnects to it automatically, use <code>add</code> instead:</p>
+<pre><code>addnode "142.93.143.35:26681" "add"</code></pre>
+<p>Check the result with <code>getaddednodeinfo true</code>. A line reading <code>"connected": true</code> means it worked. Nodes added with <code>onetry</code> do not appear in this list. To take a node off the list, use <code>addnode "IP:26681" "remove"</code>.</p>
+
+<h2>Step 4: Make the fix permanent in OduwaCoin.conf</h2>
+<p>Commands typed in the console are lost when you close the wallet. To keep them, add lines to the configuration file. In the desktop wallet, go to <strong>Settings &gt; Options</strong> and click <strong>Open Configuration File</strong>. On a server, edit <code>~/.OduwaCoin/OduwaCoin.conf</code>. Add one line per node:</p>
+<pre><code>addnode=134.209.13.43:26681
+addnode=142.93.143.35:26681
+addnode=68.183.115.49:26681</code></pre>
+<p>Save the file and restart the wallet. Avoid <code>connect=</code> unless you know you need it: it tells the wallet to talk only to the nodes you list, which can leave you stuck if those nodes go offline.</p>
+
+<h2>Step 5: Remove a stuck or misbehaving peer</h2>
+<p>If one peer reports a very different height from all the others, disconnect it with <code>disconnectnode "IP:26681"</code>. To keep it away for 24 hours, run <code>setban "IP" "add"</code>. See your bans with <code>listbanned</code> and remove them all with <code>clearbanned</code>.</p>
+
+<h2>Step 6: Reset your peer list</h2>
+<p>If you still have no connections, your saved peer list may be full of dead addresses. Close the wallet completely, open your data folder and delete only <code>peers.dat</code> (and <code>banlist.dat</code> if you used bans). The data folder is <code>%APPDATA%\OduwaCoin</code> on Windows, <code>~/Library/Application Support/OduwaCoin</code> on macOS and <code>~/.OduwaCoin</code> on Linux. Never delete <code>wallet.dat</code>. Restart the wallet, and it will build a fresh list.</p>
+
+<h2>Step 7: Rebuild the blockchain as a last resort</h2>
+<p>If the wallet has peers but stays stuck on the same block, its local block database may be damaged. Back up <code>wallet.dat</code>, then start the wallet once with <code>-reindex</code>, for example <code>oduwacoind -reindex</code> on a server. Reindexing can take hours. A faster option is a fresh start with our <a href="https://fintechtelex.com/fintech-spotlight-sync-oduwacoin-blockchain-bootstrap/">bootstrap guide</a>.</p>
+
+<h2>Safety tips</h2>
+<ul>
+<li>Only add peers from the official source code or people you trust. A hostile peer cannot steal your coins, but it can feed you a false view of the chain.</li>
+<li>Always back up <code>wallet.dat</code> before deleting files or reindexing.</li>
+<li>Never share your <code>wallet.dat</code>, private keys or passphrase with anyone offering "sync help".</li>
+<li>Keep RPC port 26682 closed to the internet. Only peer port 26681 ever needs to be open.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>"Please check that your computer's date and time are correct":</strong> turn on automatic time in your system settings, because the wallet will not work properly with a wrong clock. Check <code>timeoffset</code> in <code>getnetworkinfo</code>; it should be close to 0.</li>
+<li><strong>Still zero connections after adding nodes:</strong> a firewall, VPN or office network may block port 26681. Try another network.</li>
+<li><strong>Peers connect, then drop:</strong> update to the current v2.0.0.3 release, check your clock, and look for errors at the end of <code>debug.log</code> in your data folder.</li>
+<li><strong>Running a server node?</strong> See our <a href="https://fintechtelex.com/fintech-spotlight-run-oduwacoin-node-ubuntu-vps/">VPS node guide</a> for firewall rules.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><strong>Will deleting peers.dat affect my coins?</strong><br>No. It only holds addresses of other nodes. Your coins live in <code>wallet.dat</code>.</p>
+<p><strong>How many connections do I need?</strong><br>The wallet keeps up to 125 by default. Eight or more is comfortable, but a handful of good peers is enough to stay in sync.</p>
+<p><strong>What is the difference between "add" and "onetry"?</strong><br><code>add</code> keeps the node on your list and keeps reconnecting. <code>onetry</code> tries once and forgets it.</p>
+<p><strong>Do I need to open port 26681 on my home router?</strong><br>No. Outgoing connections are enough to sync and stake. Opening it only lets other nodes connect to you.</p>
+
+<p><em>Risk note: Crypto assets are volatile. This guide is educational and not investment advice.</em></p>
+<p><em>Disclosure: Fintech Telex and OduwaCoin share common ownership.</em></p>
