@@ -13,7 +13,7 @@ Prefilled text for every platform. Copy the block under each field and paste it.
 | Country / HQ | United States (Inglewood, California), covering Africa and the diaspora |
 | Primary topics | Business, Finance, Fintech, Crypto, Technology, Artificial Intelligence, Security, Nigeria News, Nigeria Politics, Diaspora, Sports, Entertainment |
 | Editor | Damilare Famuyiwa, Editor |
-| Publisher / owner | Bright Enabulele |
+| Authors | Adeluola Abiola, Pamela Aghedo |
 | Publishing frequency | 12+ original articles daily, 7 days a week, plus one evergreen guide daily |
 | Logo | Square logo, at least 512 x 512 px PNG (site icon: https://fintechtelex.com/wp-content/uploads/2023/11/favicon-1.png) |
 
@@ -29,7 +29,7 @@ Fintech Telex reports daily on African fintech, business, crypto, technology, Ni
 
 **Long description (about 600 characters)**
 ```
-Fintech Telex is an independent digital news publisher focused on Africa, its diaspora and emerging markets. We publish more than a dozen original, sourced articles every day across fintech, finance, business, crypto, technology, artificial intelligence, cybersecurity, Nigerian news and politics, sports and entertainment, plus practical evergreen guides for Africans abroad. Every story links to its primary sources, political coverage attributes every claim and includes the other side, and sponsored content is always labelled. Fintech Telex shares an owner with OduwaCoin; any coverage of OduwaCoin carries a disclosure.
+Fintech Telex is an independent digital news publisher focused on Africa, its diaspora and emerging markets. We publish more than a dozen original, sourced articles every day across fintech, finance, business, crypto, technology, artificial intelligence, cybersecurity, Nigerian news and politics, sports and entertainment, plus practical evergreen guides for Africans abroad. Every story links to its primary sources, political coverage attributes every claim and includes the other side, and sponsored content is always labelled. Fintech Telex and OduwaCoin have a common affiliation; any coverage of OduwaCoin carries a disclosure.
 ```
 
 **Feeds**
