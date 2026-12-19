@@ -154,7 +154,7 @@ What to do instead (no application form to fill):
 
 ## 9. LinkedIn newsletter
 
-Status (Dec 19, 2026): the Fintech Telex LinkedIn Page is live at https://www.linkedin.com/company/fintechtelex/ (Newspaper Publishing, 2-10, privately held, logo distribution/linkedin-logo-400.png). Welcome post published. Every article now ends with a "Follow on LinkedIn" box (WPCode snippet 6095). Next: invite connections (50 free invite credits a month) and post daily article links until the Page passes 150 followers, then turn on the newsletter from the Page.
+Status (Dec 19, 2026): the Fintech Telex LinkedIn Page is live at https://www.linkedin.com/company/fintechtelex/ (Newspaper Publishing, 2-10, privately held, logo distribution/linkedin-logo-400.png). Welcome post published. Every article now ends with a "Follow on LinkedIn" box (WPCode snippet 6095). Dec 19: invites sent to all 37 eligible connections (credits refill monthly; re-invite new connections). The 6 AM daily run now posts the top 3 stories to the Page. Once the Page passes 150 followers, turn on the newsletter from the Page.
 
 Privacy note: a newsletter on the owner's personal profile would publicly show that person as the author of Fintech Telex. Because the publisher's name is kept private, do not start it on that profile.
 
