@@ -60,7 +60,7 @@ Done 2026-12-19: Site Title is now "Fintech Telex", the feed shows 30 items with
 | Change WordPress Site Title from "Latest news about Africa" to "Fintech Telex" (keep "Latest news about Africa" as Tagline) | The RSS feed and some aggregators show the Site Title as your publication name | Settings > General |
 | Raise "Syndication feeds show the most recent" from 10 to 30 items | Flipboard requires at least 30 items in the feed | Settings > Reading |
 | Add featured images to the RSS feed (media:content) | Flipboard and SmartNews use them for thumbnails; the feed currently has none | WPCode snippet (below) |
-| Publish an Editorial Policy, Corrections and Ownership page and link it in the footer | Google News transparency guidance, NewsNow and SmartNews reviewers look for it | Draft: distribution/editorial-policy-page.html |
+| Publish an Editorial Policy and Corrections page (live, footer-linked) | Google News transparency guidance, SmartNews reviewers look for it | Draft: distribution/editorial-policy-page.html |
 | Turn on Rank Math Instant Indexing (IndexNow) | New posts are pushed to Bing, Yandex and others in seconds | Rank Math > Dashboard > Instant Indexing |
 
 **WPCode snippet: featured images in RSS** (PHP snippet, "Run everywhere")
@@ -144,38 +144,81 @@ SmartNews takes applications through its partner portal and asks for a validated
 
 ## 8. NewsNow
 
-Requirements: six months of consistently high-quality content, unique URLs and headlines, og:image on every article (all met), and compliance with their publisher standards.
+Status (checked Dec 19, 2026): NewsNow's publisher page (https://www.newsnow.co.uk/publishers/) says that, due to very high demand, it no longer accepts applications directly from publishers. Its editors still add new sources their own research finds.
 
-1. Open https://www.newsnow.co.uk/publishers/ > Apply.
-2. Site name: `Fintech Telex`  URL: `https://fintechtelex.com`
-3. Topics to request: `Africa`, `Nigeria`, `Fintech`, `Cryptocurrency`, `Remittances`, `African Diaspora`
-4. Why include us (paste):
-```
-Fintech Telex publishes 12+ original, sourced articles daily on African fintech, business, crypto, technology and Nigerian news and politics, plus guides for the African diaspora. We cover regulators such as the Central Bank of Nigeria and SEC Nigeria in depth, link every story to primary sources, label all sponsored content and publish neutral, attributed political coverage. This fills a gap for UK and international readers following Africa's digital economy.
-```
-5. Expect a decision by email; NewsNow says inclusion is an editorial choice.
+What to do instead (no application form to fill):
+1. Keep the requirements met so the site qualifies if their editors find it: six months of consistent quality (met: publishing since 2024, daily since Nov 2026), unique URLs and headlines, og:image on every article, clear Editorial Policy page (live: https://fintechtelex.com/editorial-policy/).
+2. Grow discoverability through Google News, Bing, Flipboard and SmartNews first, since that is where outside editors notice new sources.
+3. Do not use NewsNow's "Enquire about something else" form to submit an application; their page asks publishers not to apply.
+4. Re-check https://www.newsnow.co.uk/publishers/ every few months in case direct applications reopen.
 
 ## 9. LinkedIn newsletter
 
-A LinkedIn Page needs 150+ followers and recent original posts to unlock newsletters; any personal profile can start one today and switch to the Page later.
+Privacy note: a newsletter on the owner's personal profile would publicly show that person as the author of Fintech Telex. Because the publisher's name is kept private, do not start it on that profile.
 
-- Newsletter name: `Fintech Telex Weekly`
-- Publishing frequency: Weekly
-- Description (paste):
+LinkedIn only unlocks newsletters for a company Page once it has 150+ followers and recent original posts. Two options:
+
+Option A (recommended, starts today): Editor Damilare Famuyiwa starts the newsletter on his own LinkedIn profile, as Editor of Fintech Telex, with his agreement.
+Option B (no personal profile): grow the Fintech Telex LinkedIn Page to 150 followers first (post every daily article link, invite connections to follow the Page), then turn on the newsletter from the Page.
+
+Steps (same for either option):
+1. On LinkedIn, click Write article (or Start a post > Write article).
+2. Click Create a newsletter (on a Page, use "Manage" on the article editor once newsletter access appears).
+3. Fill in:
+   - Newsletter title: `Fintech Telex Weekly`
+   - How often: `Weekly`
+   - Description (paste):
 ```
 The week's most important African fintech, business, crypto and diaspora stories, with links to the full reporting on fintechtelex.com.
 ```
-- Edition template (paste each Monday, then swap the links):
+   - Logo: the Fintech Telex logo (300 x 300 px).
+4. Click Done, then write the first edition below.
+
+**Edition 1 (ready to paste, week of Dec 14–19, 2026)**
+
+Title: `Fintech Telex Weekly: M-PESA crosses borders, Nigeria's reserves dip, and Air Peace flies London–Owerri`
+
 ```
 This week on Fintech Telex
 
-1. [Headline] — one-line why it matters. Read: [link]
-2. [Headline] — one-line why it matters. Read: [link]
-3. [Headline] — one-line why it matters. Read: [link]
-4. [Headline] — one-line why it matters. Read: [link]
-5. [Headline] — one-line why it matters. Read: [link]
+1. Safaricom Lets M-PESA Users Pay Shops in Uganda, Rwanda and Tanzania With Lipa Kama Kawaida
+Read: https://fintechtelex.com/safaricom-lipa-kama-kawaida-m-pesa-merchant-payments-uganda-rwanda-tanzania/
 
-Evergreen guide of the week: [title] — [link]
+2. Nigeria's Reserves Fall $931m to $51.50bn as Naira Ends Week Near N1,397/$
+Read: https://fintechtelex.com/nigeria-external-reserves-fall-931m-51-50bn-naira-week/
+
+3. Onafriq Links Stellar USDC Wallets to Mobile Money and Banks Across Africa
+Read: https://fintechtelex.com/onafriq-stellar-usdc-cash-out-mobile-money-africa/
+
+4. Starlink Overtakes Spectranet as Nigeria's Largest ISP in NCC Data
+Read: https://fintechtelex.com/starlink-overtakes-spectranet-nigeria-largest-isp-ncc-q3-2026/
+
+5. Air Peace Launches First London–Owerri Route, Giving South-East Diaspora a Shorter Trip Home
+Read: https://fintechtelex.com/air-peace-first-london-owerri-flight-diaspora-south-east/
+
+Evergreen guide of the week: Best Money Transfer Apps From USA to Nigeria: 2027 Guide
+https://fintechtelex.com/best-money-transfer-apps-usa-to-nigeria/
+
+Follow Fintech Telex for daily African fintech and diaspora news: https://fintechtelex.com
+```
+
+**Weekly template (paste each Monday, then swap the links)**
+```
+This week on Fintech Telex
+
+1. [Headline]
+Read: [link]
+2. [Headline]
+Read: [link]
+3. [Headline]
+Read: [link]
+4. [Headline]
+Read: [link]
+5. [Headline]
+Read: [link]
+
+Evergreen guide of the week: [title]
+[link]
 
 Follow Fintech Telex for daily African fintech and diaspora news: https://fintechtelex.com
 ```
@@ -216,5 +259,5 @@ More: https://fintechtelex.com
 3. Facebook Page and WhatsApp Channel (they feed LinkedIn and Flipboard "presence elsewhere" checks).
 4. Flipboard magazines.
 5. Publisher Center.
-6. SmartNews and NewsNow applications.
-7. LinkedIn newsletter (personal now, Page once it passes 150 followers).
+6. SmartNews application (NewsNow is editor-picked only; no application).
+7. LinkedIn newsletter (Editor Damilare's profile now, or the Page once it passes 150 followers).
