@@ -51,7 +51,9 @@ Fintech Telex is an independent digital news publisher focused on Africa, its di
 | Sports | https://fintechtelex.com/category/sports/feed/ |
 | Entertainment | https://fintechtelex.com/category/entertainment/feed/ |
 
-## 2. Site fixes before applying (need approval)
+## 2. Site fixes before applying
+
+Done 2026-12-19: Site Title is now "Fintech Telex", the feed shows 30 items with full text, and featured images are in the feed (WPCode snippet 6086). Still to approve: Rank Math IndexNow and the Editorial Policy page.
 
 | Fix | Why | Where |
 |---|---|---|
