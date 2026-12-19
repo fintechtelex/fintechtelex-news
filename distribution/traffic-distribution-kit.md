@@ -53,7 +53,7 @@ Fintech Telex is an independent digital news publisher focused on Africa, its di
 
 ## 2. Site fixes before applying
 
-Done 2026-12-19: Site Title is now "Fintech Telex", the feed shows 30 items with full text, and featured images are in the feed (WPCode snippet 6086). Rank Math Instant Indexing (IndexNow) is on for posts and pages, key file https://fintechtelex.com/f30e584f3b5444079b6bf7ece967ae9e.txt; the 37 posts from Dec 17-19 were submitted manually (HTTP 200). Rank Math sitemap cache was rebuilt (was frozen since Dec 17). Still to approve: the Editorial Policy page.
+Done 2026-12-19: Site Title is now "Fintech Telex", the feed shows 30 items with full text, and featured images are in the feed (WPCode snippet 6086). Rank Math Instant Indexing (IndexNow) is on for posts and pages, key file https://fintechtelex.com/f30e584f3b5444079b6bf7ece967ae9e.txt; the 37 posts from Dec 17-19 were submitted manually (HTTP 200). Rank Math sitemap cache was rebuilt (was frozen since Dec 17). Editorial Policy, Corrections and Ownership page published 2026-12-19 (id 6087, https://fintechtelex.com/editorial-policy/, no AI sentence per owner); it appears in the auto-generated footer page list.
 
 | Fix | Why | Where |
 |---|---|---|
