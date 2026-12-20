@@ -1,0 +1,60 @@
+<p>This twenty-first Fintech Spotlight guide compares the two ways to stake OduwaCoin (OWC): solo staking in your own OduwaCoin Core ETINOSA wallet, and shared staking through the Oduwa Staking Pool. Our earlier guides covered each route step by step. This one helps you decide which suits you, or whether to use both. Allow about 10 minutes.</p>
+
+<p>Everything below comes from the OduwaCoin Core source code and the <a href="https://github.com/ODUWAX/oduwacoin" target="_blank" rel="noopener">official GitHub repository</a> (latest release: ETINOSA v2.0.0.3), and from what the <a href="https://oduwastakingpool.com" target="_blank" rel="noopener">Oduwa Staking Pool</a> publishes on its homepage and FAQ. Neither route publishes a fixed reward rate, so this guide does not state one.</p>
+
+<h2>The two options at a glance</h2>
+<table>
+<thead><tr><th></th><th>Solo staking (OduwaCoin Core)</th><th>Oduwa Staking Pool</th></tr></thead>
+<tbody>
+<tr><td>Who holds the keys</td><td>You. Coins stay in your own wallet.dat</td><td>The platform runs the staking wallet; you hold a pool account</td></tr>
+<tr><td>Minimum</td><td>No minimum in the code, but small balances stake rarely</td><td>100 OWC, according to the site</td></tr>
+<tr><td>When staking starts</td><td>Once coins have been in your wallet for 8 hours and the wallet is synced, online and unlocked</td><td>Once a shared pool reaches its 2,000 OWC target and is funded</td></tr>
+<tr><td>Equipment</td><td>A computer or server left running, with a synced node</td><td>None. The site says no node setup is required</td></tr>
+<tr><td>Rewards</td><td>Earned directly in your wallet; each new stake matures after 21 confirmations</td><td>Recorded automatically and allocated by your share of the pool</td></tr>
+<tr><td>Getting coins out</td><td>Send any time once rewards have matured (unlock with your passphrase)</td><td>Withdrawals are reviewed and processed once a day, with 2FA; exits from an active pool wait for replacement participation</td></tr>
+<tr><td>Security</td><td>Your passphrase, backups and computer</td><td>Your account password, email and authenticator app</td></tr>
+</tbody>
+</table>
+
+<h2>Solo staking: who it suits</h2>
+<p>Solo staking suits people who want full control of their coins and are comfortable running software. Your OWC never leaves your wallet, and you can unlock it for staking only, so the wallet can create blocks while sending stays blocked.</p>
+<ul>
+<li><strong>Pros:</strong> you hold your own keys; no third party; rewards land directly in your wallet; you help secure the OduwaCoin network.</li>
+<li><strong>Cons:</strong> the wallet must stay synced and online; a locked, offline or syncing wallet cannot stake; coins you move reset the 8-hour waiting period; you are responsible for backups.</li>
+</ul>
+<p>Our three-part solo series covers <a href="https://fintechtelex.com/fintech-spotlight-etinosa-solo-staking-how-pos-works/">how proof-of-stake works</a>, <a href="https://fintechtelex.com/fintech-spotlight-etinosa-solo-staking-unlock-staking-only/">unlocking for staking only</a> and <a href="https://fintechtelex.com/fintech-spotlight-etinosa-solo-staking-check-status-track-rewards/">checking status and tracking rewards</a>.</p>
+
+<h2>Pool staking: who it suits</h2>
+<p>The pool suits people who want to take part without running a node, or who hold smaller balances. Your deposit joins other users' coins until a pool reaches 2,000 OWC, and the platform runs the staking infrastructure.</p>
+<ul>
+<li><strong>Pros:</strong> no computer left running; start from 100 OWC; automatic reward accounting; a dashboard with deposit and withdrawal history.</li>
+<li><strong>Cons:</strong> the platform controls the staking wallet; withdrawals are processed once a day; leaving an active pool can take time; you rely on account security and the operator.</li>
+</ul>
+<p>Our three-part series covers <a href="https://fintechtelex.com/fintech-spotlight-oduwa-staking-pool-create-account-sign-in-2fa/">creating an account</a>, <a href="https://fintechtelex.com/fintech-spotlight-oduwa-staking-pool-deposit-owc-start-staking/">depositing OWC</a> and <a href="https://fintechtelex.com/fintech-spotlight-oduwa-staking-pool-withdrawals-referrals-security/">withdrawals and security</a>.</p>
+
+<h2>How to decide: four questions</h2>
+<ol>
+<li><strong>Can you leave a computer running?</strong> If not, the pool is the practical choice. Solo staking only works while your wallet is online.</li>
+<li><strong>Do you want to hold your own keys?</strong> If yes, choose solo staking and back up wallet.dat.</li>
+<li><strong>How much OWC do you have?</strong> The pool has a 100 OWC minimum. Solo staking has no minimum, but the chance of creating a block depends on how much you stake compared with the whole network, so small balances may wait a long time.</li>
+<li><strong>How quickly might you need your coins?</strong> In your own wallet, matured coins can be sent once you unlock it. In the pool, plan for daily processing and possible waits when exiting an active pool.</li>
+</ol>
+<p>You can also split your holdings: stake part in your own wallet and part in the pool. Keep records of both.</p>
+
+<h2>Safety tips for either route</h2>
+<ul>
+<li>Download OduwaCoin Core only from the official GitHub release page and check the SHA-256 checksum.</li>
+<li>Back up wallet.dat and store your passphrase offline.</li>
+<li>Never share private keys, recovery phrases, passwords or 2FA codes. Oduwa staff will never ask for them.</li>
+<li>Use only official sites: oduwacoin.io, oduwastakingpool.com and oduwapay.com. Ignore messages promising guaranteed returns.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><strong>Which pays more?</strong> Neither route publishes a fixed rate. Solo rewards depend on your weight and the network's; pool rewards depend on network conditions and your share of the pool. The pool states that rewards are not guaranteed or fixed.</p>
+<p><strong>Can I move from the pool to solo staking?</strong> Yes. Withdraw to an address in your OduwaCoin Core wallet, wait 8 hours, then unlock for staking only.</p>
+<p><strong>Do I need OduwaCoin Core for the pool?</strong> No. You can deposit from OduwaPay or Core.</p>
+
+<p>Next in the series: getting started with the OduwaPay wallet on web and mobile.</p>
+
+<p><em>Risk note: Crypto assets are volatile. This guide is educational and not investment advice.</em></p>
+<p><em>Disclosure: Fintech Telex and OduwaCoin have a common affiliation.</em></p>
