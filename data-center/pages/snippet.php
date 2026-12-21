@@ -1,6 +1,6 @@
 add_action('wp_enqueue_scripts', function () {
     if (!is_page(array('data', 'remittance-cost-calculator', 'nigeria-licensed-fintech-directory'))) return;
-    $b = 'https://cdn.jsdelivr.net/gh/fintechtelex/fintechtelex-news@67bef28/data-center/';
+    $b = 'https://cdn.jsdelivr.net/gh/fintechtelex/fintechtelex-news@b6fceba/data-center/';
     wp_enqueue_style('ft-datacenter', $b . 'pages/style.css', array(), null);
     $m = null;
     if (is_page('remittance-cost-calculator')) $m = array('FT_RPW', 'data/remittance-africa-2025q3.json', 'pages/calc.js');
