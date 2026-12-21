@@ -8,7 +8,8 @@
   var native = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
   function plugin(name) { return native && CAP.registerPlugin ? CAP.registerPlugin(name) : null; }
   var Share = plugin('Share'), Browser = plugin('Browser'), Prefs = plugin('Preferences'),
-      LN = plugin('LocalNotifications'), AppP = plugin('App');
+      LN = plugin('LocalNotifications'), AppP = plugin('App'), AdMob = plugin('AdMob');
+  var BANNER_ID = 'ca-app-pub-3767130322540498/1234948476';
 
   var SECTIONS = [
     { id: 0, name: 'Latest' },
@@ -213,7 +214,7 @@
   function toast(msg) {
     var t = document.createElement('div');
     t.textContent = msg; t.setAttribute('role', 'status');
-    t.style.cssText = 'position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#14212b;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:20';
+    t.style.cssText = 'position:fixed;left:50%;bottom:calc(84px + var(--ad, 0px));transform:translateX(-50%);background:#14212b;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:20';
     document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2200);
   }
 
@@ -243,6 +244,7 @@
       '<div class="row"><label>Theme</label>' + seg('theme', [['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], settings.theme) + '</div>' +
       '<div class="row"><label>Text size</label>' + seg('fontSize', [[15, 'A-'], [17, 'A'], [20, 'A+'], [23, 'A++']], settings.fontSize) + '</div>' +
       '<div class="row"><label>Clear offline copies<small>Removes saved stories and cached lists.</small></label><button class="btn" id="clearBtn" style="flex:0 0 auto">Clear</button></div>' +
+      (AdMob ? '<div class="row"><label>Ad privacy choices<small>Review or change how ads use your data.</small></label><button class="btn" id="adPrivBtn" style="flex:0 0 auto">Open</button></div>' : '') +
       '<div class="actions" style="margin-top:18px"><button class="btn" id="privBtn">Privacy Policy</button><button class="btn" id="termsBtn">Terms</button><button class="btn" id="contactBtn">Contact us</button></div>' +
       '<p class="note">Fintech Telex covers fintech, crypto, business, technology, Nigeria news and politics, and the African diaspora. Content is for information only and is not financial, legal or investment advice.<br><br>Fintech Telex and OduwaCoin have a common affiliation.<br><br>Questions or feedback: editor@fintechtelex.com<br>App version 2.0.0</p>';
     $('#notifySw').onchange = async function (e) {
@@ -260,6 +262,7 @@
       });
     });
     $('#clearBtn').onclick = function () { Object.keys(localStorage).forEach(function (k) { if (k === 'saved' || k.indexOf('list:') === 0) localStorage.removeItem(k); }); toast('Offline copies cleared'); };
+    if ($('#adPrivBtn')) $('#adPrivBtn').onclick = function () { AdMob.showPrivacyOptionsForm().catch(function () { toast('No ad privacy choices are needed in your region'); }); };
     $('#privBtn').onclick = function () { openExternal(SITE + '/privacy-policy/'); };
     $('#termsBtn').onclick = function () { openExternal(SITE + '/terms-and-conditions/'); };
     $('#contactBtn').onclick = function () { window.location.href = 'mailto:editor@fintechtelex.com?subject=Fintech%20Telex%20app'; };
@@ -323,6 +326,25 @@
   }
   if (LN) LN.addListener('localNotificationActionPerformed', function (a) { var id = a.notification && a.notification.extra && a.notification.extra.postId; if (id) openPost(parseInt(id, 10)); });
 
+
+  /* ---------- ads (AdMob banner, with Google consent form where required) ---------- */
+  async function startAds() {
+    if (!AdMob) return;
+    try {
+      await AdMob.initialize({});
+      try {
+        var ci = await AdMob.requestConsentInfo();
+        if (ci && ci.isConsentFormAvailable && ci.status === 'REQUIRED') ci = await AdMob.showConsentForm();
+        if (ci && ci.canRequestAds === false) return;
+      } catch (e) { /* consent service unavailable: continue with defaults */ }
+      AdMob.addListener('bannerAdSizeChanged', function (sz) {
+        var h = (sz && sz.height) || 0;
+        document.documentElement.style.setProperty('--ad', h + 'px');
+      });
+      await AdMob.showBanner({ adId: BANNER_ID, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0 });
+    } catch (e) { document.documentElement.style.setProperty('--ad', '0px'); }
+  }
+
   /* Called by native code when a news alert is tapped */
   window.ftOpenPost = function (id) { if (id) openPost(parseInt(id, 10), true); };
 
@@ -330,6 +352,7 @@
   saveSettings();
   setOffline(!navigator.onLine);
   go('home');
+  startAds();
   if (settings.notify && !lsGet('askedNotify', false)) { lsSet('askedNotify', true); setTimeout(function () { askNotifyPermission(false); }, 4000); }
   if (window.__pendingPostId) { window.ftOpenPost(window.__pendingPostId); window.__pendingPostId = null; }
 })();
