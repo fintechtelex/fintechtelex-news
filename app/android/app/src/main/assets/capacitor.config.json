@@ -1,0 +1,17 @@
+{
+	"appId": "com.fintechtelex.app",
+	"appName": "Fintech Telex",
+	"webDir": "www",
+	"plugins": {
+		"CapacitorHttp": {
+			"enabled": true
+		},
+		"LocalNotifications": {
+			"smallIcon": "ic_stat_notify",
+			"iconColor": "#0B6E4F"
+		}
+	},
+	"android": {
+		"backgroundColor": "#ffffff"
+	}
+}
