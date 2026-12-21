@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: capacitor: http://localhost https://localhost; img-src * data: blob:; media-src *; style-src 'self' 'unsafe-inline' https:; script-src 'self' 'unsafe-inline'; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com">
+<title>Fintech Telex</title>
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<header class="top">
+  <button id="backBtn" class="icon-btn hidden" aria-label="Back">&#8592;</button>
+  <img src="logo.png" alt="" class="brand-logo" id="brandLogo">
+  <h1 id="title">Fintech Telex</h1>
+  <button id="searchBtn" class="icon-btn" aria-label="Search">&#128269;</button>
+</header>
+<div id="searchBar" class="search hidden">
+  <input id="searchInput" type="search" placeholder="Search stories" enterkeyhint="search" aria-label="Search stories">
+</div>
+<nav id="chips" class="chips" aria-label="Sections"></nav>
+<div id="offline" class="offline hidden">You're offline. Showing saved and recently loaded stories.</div>
+<main id="view" tabindex="-1"></main>
+<nav class="tabs" aria-label="Main">
+  <button data-tab="home" class="active"><span>&#8962;</span>Home</button>
+  <button data-tab="sections"><span>&#9776;</span>Sections</button>
+  <button data-tab="saved"><span>&#9733;</span>Saved</button>
+  <button data-tab="data"><span>&#9638;</span>Data</button>
+  <button data-tab="settings"><span>&#9881;</span>Settings</button>
+</nav>
+<script src="app.js?v=2"></script>
+</body>
+</html>
