@@ -218,7 +218,8 @@
     if (navigator.share) { try { await navigator.share({ title: title, url: url }); } catch (e) {} return; }
     try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch (e) {}
   }
-  function openExternal(url) { if (Browser) Browser.open({ url: url, toolbarColor: '#1E8A96' }); else window.open(url, '_blank'); }
+  // iOS: open web pages in Safari, outside the app, because the site shows ads and the iOS app has none
+  function openExternal(url) { if (Browser && !ios) Browser.open({ url: url, toolbarColor: '#1E8A96' }); else window.open(url, '_blank'); }
   function toast(msg) {
     var t = document.createElement('div');
     t.textContent = msg; t.setAttribute('role', 'status');
@@ -242,7 +243,7 @@
   function renderData() {
     view.innerHTML = '<p class="meta" style="margin-top:0">Free tools from the Fintech Telex Africa Data Center.</p>' +
       DATA_TOOLS.map(function (d, i) { return '<button class="data-card" data-i="' + i + '"><b>' + esc(d.t) + '</b><span>' + esc(d.d) + '</span></button>'; }).join('') +
-      '<p class="note">Data pages open in an in-app browser and need an internet connection. Each page lists its sources and the date its figures were collected.</p>';
+      '<p class="note">Data pages open in ' + (ios ? 'Safari' : 'an in-app browser') + ' and need an internet connection. Each page lists its sources and the date its figures were collected.</p>';
     view.querySelectorAll('.data-card').forEach(function (b) { b.onclick = function () { openExternal(DATA_TOOLS[+b.getAttribute('data-i')].url); }; });
   }
   function renderSettings() {

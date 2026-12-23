@@ -35,6 +35,9 @@ final class AppUITests: XCTestCase {
 
         tab("Sections"); shot("3-sections")
         tab("Data"); shot("4-data")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Remittance Cost Calculator")).firstMatch.tap()
+        XCTAssertTrue(XCUIApplication(bundleIdentifier: "com.apple.mobilesafari").wait(for: .runningForeground, timeout: 20), "web pages open in Safari")
+        app.activate(); sleep(2)
         tab("Saved"); XCTAssertTrue(dated.firstMatch.waitForExistence(timeout: 5), "saved list"); shot("x-saved")
         tab("Settings"); XCTAssertFalse(app.buttons["Open"].exists, "no ad settings on iOS"); shot("5-settings")
         app.buttons["Dark"].tap(); tab("Home"); _ = dated.firstMatch.waitForExistence(timeout: 20); sleep(6); shot("6-dark")
