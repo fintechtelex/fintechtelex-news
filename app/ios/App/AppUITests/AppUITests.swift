@@ -53,7 +53,7 @@ final class AppUITests: XCTestCase {
         for i in 0..<30 {
             if app.state == .runningForeground { break }
             sleep(1); shot("x-alert-\(i)")
-            home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.075)).tap()
+            home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: UIDevice.current.userInterfaceIdiom == .pad ? 0.04 : 0.075)).tap()
         }
         XCTAssertTrue(app.buttons["Save for offline"].waitForExistence(timeout: 30) || app.buttons["Saved"].exists, "alert opens the story"); shot("x-alert-story")
     }
