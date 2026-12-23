@@ -3,8 +3,27 @@
   "appName": "Fintech Telex",
   "webDir": "www",
   "plugins": {
-    "CapacitorHttp": { "enabled": true },
-    "LocalNotifications": { "smallIcon": "ic_stat_notify", "iconColor": "#0B6E4F" }
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notify",
+      "iconColor": "#0B6E4F"
+    }
   },
-  "android": { "backgroundColor": "#ffffff" }
+  "android": {
+    "backgroundColor": "#ffffff"
+  },
+  "ios": {
+    "backgroundColor": "#ffffff",
+    "contentInset": "never",
+    "includePlugins": [
+      "@capacitor/app",
+      "@capacitor/browser",
+      "@capacitor/local-notifications",
+      "@capacitor/preferences",
+      "@capacitor/share",
+      "@capacitor/status-bar"
+    ]
+  }
 }

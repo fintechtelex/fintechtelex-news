@@ -1,4 +1,4 @@
-/* Fintech Telex Android app v2 */
+/* Fintech Telex app v2 (Android and iOS) */
 (function () {
   'use strict';
   var SITE = 'https://fintechtelex.com';
@@ -6,9 +6,10 @@
   var PER_PAGE = 15;
   var CAP = window.Capacitor;
   var native = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+  var ios = native && CAP.getPlatform() === 'ios';
   function plugin(name) { return native && CAP.registerPlugin ? CAP.registerPlugin(name) : null; }
   var Share = plugin('Share'), Browser = plugin('Browser'), Prefs = plugin('Preferences'),
-      LN = plugin('LocalNotifications'), AppP = plugin('App'), AdMob = plugin('AdMob');
+      LN = plugin('LocalNotifications'), AppP = plugin('App'), AdMob = ios ? null : plugin('AdMob'); // the iOS app has no ads
   var BANNER_ID = 'ca-app-pub-3767130322540498/1234948476';
 
   var SECTIONS = [
@@ -56,7 +57,7 @@
     document.documentElement.classList.toggle('dark', dark);
     document.documentElement.style.setProperty('--fs', settings.fontSize + 'px');
     var SB = plugin('StatusBar');
-    if (SB) { SB.setStyle({ style: dark ? 'DARK' : 'LIGHT' }).catch(function () {}); SB.setBackgroundColor({ color: dark ? '#0f1519' : '#ffffff' }).catch(function () {}); }
+    if (SB) { SB.setStyle({ style: dark ? 'DARK' : 'LIGHT' }).catch(function () {}); if (!ios) SB.setBackgroundColor({ color: dark ? '#0f1519' : '#ffffff' }).catch(function () {}); }
   }
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 
@@ -273,7 +274,7 @@
     try {
       var st = await LN.checkPermissions();
       if (st.display !== 'granted') st = await LN.requestPermissions();
-      if (st.display !== 'granted' && fromToggle) toast('Turn on notifications for Fintech Telex in Android settings');
+      if (st.display !== 'granted' && fromToggle) toast('Turn on notifications for Fintech Telex in ' + (ios ? 'iPhone or iPad Settings' : 'Android settings'));
     } catch (e) {}
   }
 
@@ -343,6 +344,14 @@
       });
       await AdMob.showBanner({ adId: BANNER_ID, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0 });
     } catch (e) { document.documentElement.style.setProperty('--ad', '0px'); }
+  }
+
+  /* iOS has no back button: swipe from the left edge to go back */
+  if (ios) {
+    var sx = null, sy = 0;
+    document.addEventListener('touchstart', function (e) { var t = e.touches[0]; sx = t.clientX < 28 ? t.clientX : null; sy = t.clientY; }, { passive: true });
+    document.addEventListener('touchend', function (e) { if (sx === null) return; var t = e.changedTouches[0]; if (t.clientX - sx > 70 && Math.abs(t.clientY - sy) < 60) back(); sx = null; }, { passive: true });
+    document.documentElement.classList.add('ios');
   }
 
   /* Called by native code when a news alert is tapped */

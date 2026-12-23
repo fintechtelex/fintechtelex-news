@@ -63,3 +63,7 @@ main{padding:12px;outline:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 html.dark .btn.primary,html.dark .chip.active,html.dark .seg button.on{color:#0f1519}
+/* iOS: keep the header clear of the status bar while scrolling, and use wider margins on iPad */
+html.ios body{padding-top:0}
+html.ios .top{padding-top:calc(10px + env(safe-area-inset-top))}
+@media (min-width:760px){html.ios main,html.ios .search{max-width:820px;margin:0 auto}}

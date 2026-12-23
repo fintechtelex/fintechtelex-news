@@ -1,0 +1,45 @@
+# The Xcode project is generated from this file:  npx cap sync ios && cd ios/App && xcodegen generate
+name: App
+options:
+  bundleIdPrefix: com.fintechtelex
+  deploymentTarget: {iOS: "16.0"}
+packages:
+  CapApp-SPM: {path: CapApp-SPM}
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "2.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  App:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+        excludes: [public, capacitor.config.json, config.xml, Info.plist]
+      - {path: App/public, type: folder, buildPhase: resources}
+      - {path: App/capacitor.config.json, buildPhase: resources}
+      - {path: App/config.xml, buildPhase: resources}
+    dependencies:
+      - package: CapApp-SPM
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fintechtelex.app
+        INFOPLIST_FILE: App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+  AppUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [AppUITests]
+    dependencies: [{target: App}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+schemes:
+  App:
+    build: {targets: {App: all, AppUITests: [test]}}
+    test: {targets: [AppUITests]}
+    archive: {config: Release}
