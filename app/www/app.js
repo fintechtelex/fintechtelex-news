@@ -82,7 +82,7 @@
   }
 
   function setOffline(on) { $('#offline').classList.toggle('hidden', !on); }
-  window.addEventListener('online', function () { setOffline(false); });
+  window.addEventListener('online', function () { setOffline(false); if (state.tab === 'home' && !state.stack.length && !state.loaded) loadList(true); });
   window.addEventListener('offline', function () { setOffline(true); });
 
   async function api(path) {
@@ -122,27 +122,34 @@
     var a = chips.querySelector('.chip.active'); if (a && a.scrollIntoView) a.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
 
+  var loadSeq = 0;
   async function loadList(reset) {
+    var seq = ++loadSeq;
     if (reset) { state.page = 1; state.posts = []; spinner(); window.scrollTo(0, 0); }
     var key = 'list:' + state.cat + ':' + state.search;
     var q = '/posts?per_page=' + PER_PAGE + '&page=' + state.page + '&' + FIELDS;
     if (state.cat) q += '&categories=' + state.cat;
     if (state.search) q += '&search=' + encodeURIComponent(state.search);
     try {
-      var res = await api(q);
+      var res;
+      try { res = await api(q); } catch (e1) { await new Promise(function (ok) { setTimeout(ok, 1500); }); res = await api(q); }
+      if (seq !== loadSeq || state.tab !== 'home' || state.stack.length) return; // the reader moved on
+      state.loaded = true;
       state.totalPages = res.totalPages;
       state.posts = state.posts.concat(res.body);
       if (state.page === 1) lsSet(key, res.body.map(slim));
       setOffline(false);
     } catch (e) {
-      if (state.page === 1) { state.posts = lsGet(key, []); state.totalPages = 1; setOffline(true); }
+      if (seq !== loadSeq || state.tab !== 'home' || state.stack.length) return; // the reader moved on
+      if (state.page === 1) { state.loaded = false; state.posts = lsGet(key, []); state.totalPages = 1; setOffline(true); } else state.page--;
     }
     renderList();
   }
   function renderList() {
     var t = state.search ? 'Results for "' + state.search + '"' : (SECTIONS.find(function (s) { return s.id === state.cat; }) || SECTIONS[0]).name;
     if (!state.posts.length) {
-      view.innerHTML = '<p class="empty">' + (state.search ? 'No stories match "' + esc(state.search) + '".' : 'No stories to show. Check your connection and pull to refresh.') + '</p>';
+      view.innerHTML = '<p class="empty">' + (state.search ? 'No stories match "' + esc(state.search) + '".' : 'No stories to show. Check your connection and try again.') + '</p>' + (state.search ? '' : '<button class="more" id="retryBtn">Try again</button>');
+      if ($('#retryBtn')) $('#retryBtn').onclick = function () { loadList(true); };
       return;
     }
     var html = '<div class="meta" style="margin-bottom:10px">' + esc(t) + '</div>';
@@ -297,7 +304,7 @@
     }
     state.tab = s.tab; state.posts = s.posts; state.page = s.page; state.cat = s.cat; state.search = s.search; state.totalPages = s.total;
     setChrome(state.tab); setTabs();
-    if (state.tab === 'home') { renderList(); } else if (state.tab === 'saved') { renderSaved(); } else { view.innerHTML = s.html; }
+    if (state.tab === 'home') { if (state.posts.length) renderList(); else loadList(true); } else if (state.tab === 'saved') { renderSaved(); } else { view.innerHTML = s.html; }
     window.scrollTo(0, s.y);
     return true;
   }
@@ -337,7 +344,7 @@
         var ci = await AdMob.requestConsentInfo();
         if (ci && ci.isConsentFormAvailable && ci.status === 'REQUIRED') ci = await AdMob.showConsentForm();
         if (ci && ci.canRequestAds === false) return;
-      } catch (e) { /* consent service unavailable: continue with defaults */ }
+      } catch (e) { return; /* consent could not be checked: show no ads this session */ }
       AdMob.addListener('bannerAdSizeChanged', function (sz) {
         var h = (sz && sz.height) || 0;
         document.documentElement.style.setProperty('--ad', h + 'px');
