@@ -46,15 +46,13 @@ final class AppUITests: XCTestCase {
         app.launchArguments = ["-testAlert"]
         app.launch(); sleep(5)
         XCUIDevice.shared.press(.home)
-        // iOS 26 does not expose the alert to UI tests, so tap where it appears until it opens the app.
+        // iOS 26 does not expose the alert to UI tests, so tap once a second where it appears.
         // Only the alert can lead to a story, so the check below still proves it was shown and opened.
+        // Once the app is open, the same spot is the empty middle of its header.
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        sleep(3) // let the app leave the screen first
-        for i in 0..<30 {
-            if app.state == .runningForeground { break }
-            sleep(1); shot("x-alert-\(i)")
-            home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: UIDevice.current.userInterfaceIdiom == .pad ? 0.04 : 0.075)).tap()
-        }
+        let spot = CGVector(dx: 0.5, dy: UIDevice.current.userInterfaceIdiom == .pad ? 0.04 : 0.075)
+        sleep(3)
+        for i in 0..<15 { shot("x-alert-\(i)"); home.coordinate(withNormalizedOffset: spot).tap(); sleep(1) }
         XCTAssertTrue(app.buttons["Save for offline"].waitForExistence(timeout: 30) || app.buttons["Saved"].exists, "alert opens the story"); shot("x-alert-story")
     }
 }
