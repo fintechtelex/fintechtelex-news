@@ -49,7 +49,9 @@ final class AppUITests: XCTestCase {
         // iOS 26 does not expose the alert to UI tests, so tap where it appears until it opens the app.
         // Only the alert can lead to a story, so the check below still proves it was shown and opened.
         let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        for i in 0..<30 where app.state != .runningForeground {
+        sleep(3) // let the app leave the screen first
+        for i in 0..<30 {
+            if app.state == .runningForeground { break }
             sleep(1); shot("x-alert-\(i)")
             home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.075)).tap()
         }
