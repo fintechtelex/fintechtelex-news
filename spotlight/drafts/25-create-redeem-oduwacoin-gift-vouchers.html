@@ -1,0 +1,78 @@
+<p>This twenty-fifth Fintech Spotlight guide shows you how to make a printable OduwaCoin (OWC) gift voucher, load it with coins and redeem one you have received. Everything starts on the official <a href="https://oduwacoin.io/gift" target="_blank" rel="noopener">Gift OWC page</a>, and you do not need an account there.</p>
+
+<p>We checked the live page on December 24, 2026 and created a test voucher to confirm the screens. We did not load it with coins or redeem it, so those steps are described from the page's own instructions.</p>
+
+<div style="border:1px solid #cbd5e1;border-radius:8px;padding:14px 18px;margin:18px 0;background:#f8fafc">
+<p><strong>What you need</strong></p>
+<ul>
+<li>To create: a private computer, a printer or a safe place to save a PDF, and tape.</li>
+<li>To load: USDT on TRON (TRC-20) or BNB Smart Chain (BEP-20), or OWC in your own wallet.</li>
+<li>To redeem: the voucher and a synced copy of OduwaCoin Core v2.0.0.3 ETINOSA.</li>
+</ul>
+</div>
+
+<h2>How a voucher works</h2>
+<p>A voucher is a paper wallet. The front shows a public address that starts with A, which anyone can use to check the balance. The inside holds the private key. Whoever has that key can take the coins, so treat a loaded voucher like cash.</p>
+
+<h2>Part 1: Create the voucher</h2>
+<ol>
+<li>Go to <strong>oduwacoin.io/gift</strong> and select <strong>Create voucher</strong>.</li>
+<li>Enter the <strong>Voucher value</strong> in OWC, or tap 50, 100, 250 or 500.</li>
+<li>Fill in <strong>To</strong>, <strong>From</strong> and <strong>Message</strong>.</li>
+<li>Select <strong>Create my voucher</strong>. The page says the private key is generated in your browser and is not sent to anyone.</li>
+<li>Select <strong>Print / Save as PDF</strong>. This is the only copy of the key.</li>
+<li>Check that the printed key and both QR codes are clear, then tick <strong>I have printed or saved this voucher</strong>.</li>
+</ol>
+
+<h2>Part 2: Load it with OWC</h2>
+<p>The value printed on the certificate is only a label until coins arrive. Choose one route.</p>
+<p><strong>Pay with USDT.</strong> Pick TRC-20 or BEP-20, start the payment and send the exact amount shown, including the cents. Keep the page open until it confirms the voucher is loaded. On December 24 the page accepted 5 to 1,000 USDT per order, priced from <a href="https://www.coingecko.com/en/coins/oduwa-coin" target="_blank" rel="noopener">CoinGecko</a>. For more help, see <a href="https://fintechtelex.com/fintech-spotlight-buy-owc-with-usdt-oduwacoin-io/" target="_blank" rel="noopener">Spotlight #24: buying OWC with USDT</a>.</p>
+<p><strong>Send your own OWC.</strong> Choose <strong>Or send OWC from my own wallet</strong> and send the coins to the voucher's public address. Follow <a href="https://fintechtelex.com/fintech-spotlight-send-owc-safely-fees-confirmations/" target="_blank" rel="noopener">our guide to sending OWC safely</a>.</p>
+
+<h2>Part 3: Check, fold and give</h2>
+<ol>
+<li>Paste the public address under <strong>Check my voucher</strong> and select <strong>Check balance</strong>.</li>
+<li>Wait until it shows that the voucher is ready to claim.</li>
+<li>Fold the key panel up so the key faces inward, fold the front down over it and seal it with tape.</li>
+</ol>
+
+<h2>Part 4: Redeem a voucher</h2>
+<ol>
+<li>Scan the QR code on the front, or type the public address on the page, to confirm the balance.</li>
+<li>Install OduwaCoin Core and let it sync. Our <a href="https://fintechtelex.com/fintech-spotlight-download-oduwacoin-core-verify-sha256/" target="_blank" rel="noopener">download and verification guide</a> covers this.</li>
+<li>If your wallet is encrypted, unlock it first.</li>
+<li>Open <strong>Help → Debug window → Console</strong>.</li>
+<li>Type the command below with the key from inside your voucher, then press Enter:</li>
+</ol>
+<pre><code>importprivkey "your-private-key" "gift" true</code></pre>
+<p>The wallet rescans the blockchain, and the page says the OWC appears within a few minutes. Then send the coins to a new address in your own wallet. This last step matters, because anyone who saw or photographed the paper key could still use it.</p>
+
+<h2>Safety tips</h2>
+<ul>
+<li>Never type a voucher's private key into a website, email or chat. Use it only in your own OduwaCoin Core wallet.</li>
+<li>Do not create vouchers on a shared or public computer. Delete the PDF once you no longer need it.</li>
+<li>Do not photograph the inside panel or post it online.</li>
+<li>Start with a small amount until you are used to the process.</li>
+<li>Give the voucher in person where you can.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<ul>
+<li><strong>"Not funded yet":</strong> no coins have reached the address. Ask the giver to load it.</li>
+<li><strong>Coins are on the way:</strong> wait for the next block to confirm.</li>
+<li><strong>"Already claimed":</strong> the OWC has been moved. Contact the person who gave it to you.</li>
+<li><strong>The page says you pasted a private key:</strong> it blocks and clears the entry. Use the address starting with A instead.</li>
+<li><strong>The seal is broken:</strong> check the balance and claim it straight away if the coins are still there.</li>
+<li><strong>The balance does not show after import:</strong> check that the wallet is fully synced.</li>
+</ul>
+
+<h2>FAQ</h2>
+<p><strong>Do vouchers expire?</strong> The site says no. Claim soon anyway, because paper can be lost, damaged or copied.</p>
+<p><strong>Can a lost voucher be replaced?</strong> Not if the paper or PDF was the only copy of the key.</p>
+<p><strong>Can I redeem in OduwaPay?</strong> The official steps use OduwaCoin Core. After claiming, you can send the OWC to OduwaPay.</p>
+<p><strong>Can a business order branded vouchers?</strong> Yes. The Gift OWC page has an <strong>Order branded vouchers</strong> section with a contact email.</p>
+
+<p>Next in the series: how to move OWC between OduwaPay, the staking pool and your Core wallet.</p>
+
+<p><em>Risk note: Crypto assets are volatile. This guide is educational and not investment advice.</em></p>
+<p><em>Disclosure: Fintech Telex and OduwaCoin have a common affiliation.</em></p>
